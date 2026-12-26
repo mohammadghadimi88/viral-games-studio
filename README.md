@@ -1,23 +1,33 @@
 # Viral Games Studio
 
-Small, mobile-first browser games built with vanilla HTML, CSS and JavaScript.
+A collection of lightweight, mobile-first browser games built with vanilla HTML, CSS and JavaScript.
 
-## Live prototype
+## Play the games
 
-- **Higher or Lower — World Facts:** [Open the game](./games/higher-or-lower/)
-  - Daily 10-round challenge shared by date
-  - Endless practice mode
-  - Local best score
-  - Shareable result
-  - No account or backend required
+All games run as static pages. No account or backend is required.
+
+1. [Higher or Lower](./games/higher-or-lower/) — compare world facts.
+2. [Emoji Code](./games/emoji-code/) — decode emoji clues.
+3. [Rank It!](./games/rank-it/) — put facts in the correct order.
+4. [Six Guesses](./games/six-guesses/) — guess the five-letter word.
+5. [Reaction Race](./games/reaction-race/) — test your reaction speed.
+6. [Word Shuffle](./games/word-shuffle/) — unscramble the word.
+7. [Odd One Out](./games/odd-one-out/) — find what does not belong.
+8. [Math Dash](./games/math-dash/) — solve quick arithmetic questions.
+9. [Codebreaker](./games/codebreaker/) — crack the hidden number code.
+10. [Missing Number](./games/missing-number/) — complete the number pattern.
+11. [True or False Blitz](./games/true-or-false/) — test your general knowledge.
+12. [Number Memory](./games/number-memory/) — remember the number sequence.
+13. [Typing Sprint](./games/typing-sprint/) — type phrases quickly and accurately.
 
 ## Project principles
 
-- Keep games fast, lightweight and playable on mobile.
+- Keep pages fast, lightweight and comfortable on mobile.
+- Prefer text, CSS and interaction; avoid image, video and audio assets.
+- Use vanilla JavaScript and avoid heavy external dependencies.
 - Make the first interaction immediate: no sign-up.
-- Build repeat-play loops and shareable results.
+- Store personal scores locally in the browser.
 - Keep each game independent and portable across static hosts.
-- Store only local game preferences/scores in the browser unless a future feature clearly requires otherwise.
 
 ## Local preview
 
@@ -25,10 +35,14 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
 ## Deployment and monetization
 
-The code is hosted in GitHub for version control. Check the current GitHub Pages terms before using Pages for a commercial or advertising-supported deployment. The game is intentionally built as static files so it can be moved to a commercial static host without a backend rewrite.
+The repository is used for version control and the prototype is published with GitHub Pages. Review the current GitHub Pages terms before using it for commercial or advertising-supported deployment. The static structure can be moved to another host if needed.
 
 ## Next experiments
 
-- Measure starts, completions, shares and repeat visits.
-- Test different game concepts before expanding any one game.
-- Add analytics only after choosing a privacy-conscious provider and updating the privacy notice.
+- Measure game starts, completions, shares and repeat visits.
+- Test game concepts before investing heavily in any one game.
+- Add analytics only after choosing a privacy-conscious provider and publishing a clear privacy notice.
+
+## Quality status
+
+The project receives lightweight source-level checks, including JavaScript syntax, internal links and basic initialization smoke tests. These checks do not replace testing on real browsers and mobile devices.
