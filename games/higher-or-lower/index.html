@@ -41,9 +41,9 @@ h1{text-align:center;font-size:clamp(2.2rem,7vw,3.8rem);margin:28px 0 3px;line-h
 <script>
 const $=id=>document.getElementById(id);
 const groups=[
-{ name:'Planet diameters',unit:'km · mean diameter',items:[['Jupiter',139820],['Saturn',116460],['Uranus',50724],['Neptune',49244],['Earth',12742],['Venus',12104],['Mars',6779],['Mercury',4880]]},
-{ name:'Mountain elevations',unit:'m · above sea level',items:[['Mount Everest',8849],['K2',8611],['Kangchenjunga',8586],['Lhotse',8516],['Makalu',8485],['Cho Oyu',8188],['Dhaulagiri I',8167],['Manaslu',8163]]},
-{ name:'Country areas',unit:'km² · total area',items:[['Russia',17098246],['Canada',9984670],['United States',9833517],['China',9596960],['Brazil',8515767],['Australia',7692024],['India',3287263],['Argentina',2780400]]}
+{ name:'Planet & dwarf planet diameters',unit:'km · mean diameter',items:[['Jupiter',139820],['Saturn',116460],['Uranus',50724],['Neptune',49244],['Earth',12742],['Venus',12104],['Mars',6779],['Mercury',4880],['Pluto',2377],['Eris',2326],['Ceres',946]]},
+{ name:'Mountain elevations',unit:'m · above sea level',items:[['Mount Everest',8849],['K2',8611],['Kangchenjunga',8586],['Lhotse',8516],['Makalu',8485],['Cho Oyu',8188],['Dhaulagiri I',8167],['Manaslu',8163],['Nanga Parbat',8126],['Annapurna I',8091],['Gasherbrum I',8080]]},
+{ name:'Country areas',unit:'km² · total area',items:[['Russia',17098246],['Canada',9984670],['United States',9833517],['China',9596960],['Brazil',8515767],['Australia',7692024],['India',3287263],['Argentina',2780400],['Kazakhstan',2724900],['Algeria',2381741],['Democratic Republic of the Congo',2344858]]}
 ];
 const today=new Date().toISOString().slice(0,10);
 let mode='daily',deck=[],round=0,score=0,locked=false,current=null,next=null,practiceBest=Number(localStorage.getItem('hl-world-best')||0),dailyDone=localStorage.getItem('hl-world-done')===today;
