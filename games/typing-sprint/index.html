@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="A quick typing challenge. Race the clock, improve accuracy and share your score.">
+<title>Typing Sprint — Viral Games Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1b2a40;--line:#35445a;--text:#f4f7fb;--muted:#a9b5c8;--accent:#9bf06b;--green:#69df9a;--red:#ff7d83}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0%,#263d55 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(720px,92%);margin:0 auto;padding:34px 0 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:850}a{color:var(--muted);text-decoration:none}a:hover{color:var(--accent)}
+h1{font-size:clamp(2.4rem,9vw,4rem);line-height:1.02;margin:28px 0 8px}p{color:var(--muted)}.intro{margin:0 0 24px}
+.panel{background:linear-gradient(145deg,#1d2b41,#172235);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,5vw,30px);margin-top:20px}
+.btn{border:1px solid var(--line);background:#24354d;color:var(--text);padding:12px 16px;border-radius:12px;font:inherit;font-weight:750;cursor:pointer}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#15220f;border-color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.modes,.actions{display:flex;gap:10px;flex-wrap:wrap}.small{font-size:.85rem;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.stat{padding:14px;background:#111d2e;border-radius:12px}.stat strong{display:block;font-size:1.3rem}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem}.track{height:7px;background:#0d1726;border-radius:20px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.phrase{font-size:clamp(1.15rem,4vw,1.55rem);font-weight:750;line-height:1.6;background:#111d2e;border:1px solid var(--line);border-radius:14px;padding:18px;min-height:120px;overflow-wrap:anywhere}.target span.done{color:var(--green)}.target span.current{background:#40556f;border-radius:3px}.target span.wrong{color:var(--red);text-decoration:underline}
+textarea{width:100%;min-height:112px;resize:vertical;margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#0e1929;color:var(--text);font:1rem/1.6 system-ui;outline:none}textarea:focus{border-color:var(--accent)}textarea:disabled{opacity:.55}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.metric{background:#111d2e;padding:12px;border-radius:12px;text-align:center}.metric strong{display:block;font-size:1.35rem}.feedback{min-height:44px;color:var(--muted);margin:12px 0}.hidden{display:none!important}.score{font-size:3.2rem;line-height:1;font-weight:900;color:var(--accent)}footer{text-align:center;color:#8290a5;font-size:.8rem;margin-top:30px}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">Viral Games Studio</div><a href="../../">← All games</a></div>
+<h1>Typing<br>Sprint</h1>
+<p class="intro">Type the phrase as quickly and accurately as you can. Every second counts.</p>
+<section class="panel" id="start">
+<div class="modes"><button class="btn primary" id="dailyBtn">Daily challenge · 5 rounds</button><button class="btn" id="practiceBtn">Endless practice</button></div>
+<p class="small">Each round has a 30-second limit. Daily phrases are shared by date; practice phrases are shuffled.</p>
+<div class="stats"><div class="stat"><span class="small">Daily best today</span><strong id="dailyBest">—</strong></div><div class="stat"><span class="small">Practice best</span><strong id="practiceBest">—</strong></div></div>
+</section>
+<section class="panel hidden" id="game">
+<div class="meta"><span id="modeLabel">DAILY CHALLENGE</span><span id="counter">ROUND 1 / 5</span></div><div class="track"><div class="bar" id="bar"></div></div>
+<div class="meta"><span>TIME LEFT</span><strong id="timer">30.0s</strong></div>
+<div class="phrase target" id="target"></div>
+<textarea id="typed" placeholder="Start typing here…" autocomplete="off" autocapitalize="off" spellcheck="false" disabled></textarea>
+<div class="metrics"><div class="metric"><span class="small">WPM</span><strong id="wpm">0</strong></div><div class="metric"><span class="small">Accuracy</span><strong id="accuracy">100%</strong></div><div class="metric"><span class="small">Errors</span><strong id="errors">0</strong></div></div>
+<div class="feedback" id="feedback" aria-live="polite">Press Start round when you are ready.</div>
+<div class="actions"><button class="btn primary" id="beginBtn">Start round</button><button class="btn hidden" id="nextBtn">Next round →</button></div>
+</section>
+<section class="panel hidden" id="result">
+<div class="small" id="resultMode">DAILY CHALLENGE COMPLETE</div><div class="score" id="finalScore">0</div><p id="resultMessage"></p>
+<div class="stats"><div class="stat"><span class="small">Completed phrases</span><strong id="completed">0/5</strong></div><div class="stat"><span class="small">Average accuracy</span><strong id="avgAccuracy">0%</strong></div></div>
+<div class="actions" style="margin-top:18px"><button class="btn primary" id="shareBtn">Share result ↗</button><button class="btn" id="homeBtn">Back to games</button><button class="btn" id="retryBtn">Play again</button></div>
+</section>
+<footer>Small practice. Faster fingers. Better focus.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const phrases=[
+"Small steps every day can lead to remarkable progress.",
+"Curiosity turns ordinary moments into opportunities to learn.",
+"Good ideas become useful when we put them into action.",
+"Clear thinking begins with asking better questions.",
+"Practice builds confidence one attempt at a time.",
+"The best way to improve is to start before you feel ready.",
+"Every challenge is easier when we break it into smaller parts.",
+"Technology is most powerful when it helps people solve real problems.",
+"Reading widely gives the mind more paths to explore.",
+"Creativity grows when different ideas meet.",
+"Consistency matters more than a perfect beginning.",
+"Learning something new keeps the world interesting.",
+"Good design makes difficult things feel simple.",
+"Progress is built from decisions repeated over time.",
+"Strong communities are shaped by trust and cooperation.",
+"A useful question can be more valuable than a quick answer.",
+"Time is limited, so spend it on work that matters.",
+"Small experiments can reveal surprising opportunities.",
+"Knowledge becomes stronger when we share it with others.",
+"Attention is a resource worth protecting."
+];
+let mode="daily",deck=[],round=0,completed=0,totalAccuracy=0,started=false,ended=false,startAt=0,tick=null,limit=30000,elapsed=0;
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function shuffle(a,rand=Math.random){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function updateStats(){$("dailyBest").textContent=localStorage.getItem("ts-daily-"+today())??"—";$("practiceBest").textContent=localStorage.getItem("ts-practice-best")??"—"}
+function start(which){clearInterval(tick);mode=which;round=0;completed=0;totalAccuracy=0;deck=mode==="daily"?shuffle(phrases,rng(hash("typing-sprint-"+today()))).slice(0,5):shuffle(phrases);$("start").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");$("modeLabel").textContent=mode==="daily"?"DAILY CHALLENGE":"ENDLESS PRACTICE";prepare()}
+function prepare(){clearInterval(tick);started=false;ended=false;elapsed=0;$("counter").textContent=mode==="daily"?"ROUND "+(round+1)+" / 5":"ROUND "+(round+1);$("bar").style.width=mode==="daily"?(round/5*100)+"%":"0%";$("timer").textContent="30.0s";$("beginBtn").classList.remove("hidden");$("beginBtn").disabled=false;$("nextBtn").classList.add("hidden");$("typed").value="";$("typed").disabled=true;$("wpm").textContent="0";$("accuracy").textContent="100%";$("errors").textContent="0";$("feedback").textContent="Press Start round when you are ready.";renderTarget("")}
+function renderTarget(value){const target=deck[round];let html="";for(let i=0;i<target.length;i++){let cls=i<value.length?(value[i]===target[i]?"done":"wrong"):(i===value.length?"current":"");html+="<span class='"+cls+"'>"+(target[i]===" "?"&nbsp;":target[i].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"))+"</span>"}$("target").innerHTML=html}
+function begin(){if(started||ended)return;started=true;startAt=Date.now();$("typed").disabled=false;$("typed").focus();$("beginBtn").disabled=true;$("feedback").textContent="Go! Type the phrase exactly.";tick=setInterval(updateTimer,100)}
+function updateTimer(){const left=Math.max(0,limit-(Date.now()-startAt));$("timer").textContent=(left/1000).toFixed(1)+"s";const value=$("typed").value;const mins=Math.max(.001,(Date.now()-startAt)/60000);$("wpm").textContent=String(Math.round(value.length/5/mins));if(left<=0)endRound(false)}
+function onType(){if(!started||ended)return;const value=$("typed").value,target=deck[round];renderTarget(value);let errors=0;for(let i=0;i<value.length;i++)if(value[i]!==target[i])errors++;const accuracy=value.length?Math.max(0,Math.round((value.length-errors)/value.length*100)):100;$("errors").textContent=errors;$("accuracy").textContent=accuracy+"%";if(value===target)endRound(true)}
+function endRound(success){if(ended)return;ended=true;clearInterval(tick);elapsed=Math.min(limit,Date.now()-startAt);$("typed").disabled=true;$("beginBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");const value=$("typed").value,target=deck[round];let errors=0;for(let i=0;i<value.length;i++)if(value[i]!==target[i])errors++;const acc=value.length?Math.max(0,Math.round((value.length-errors)/value.length*100)):0;if(success){completed++;totalAccuracy+=acc;$("feedback").textContent="Phrase completed in "+(elapsed/1000).toFixed(1)+" seconds. Accuracy: "+acc+"%."}else{$("feedback").textContent="Time is up. You typed "+value.length+" of "+target.length+" characters."}if(mode==="daily"&&round===4)$("nextBtn").textContent="See result →";else $("nextBtn").textContent="Next round →"}
+function next(){if(!ended)return;if(mode==="daily"){if(round===4){finish();return}round++;prepare()}else{round++;if(round>=deck.length){deck=shuffle(phrases.filter(x=>!deck.slice(-1).includes(x)))}prepare()}}
+function finish(){clearInterval(tick);$("game").classList.add("hidden");$("result").classList.remove("hidden");const total=mode==="daily"?5:round+1,avg=completed?Math.round(totalAccuracy/completed):0;const score=completed;$("resultMode").textContent=mode==="daily"?"DAILY CHALLENGE COMPLETE":"PRACTICE SESSION";$("finalScore").textContent=score+"/"+total;$("completed").textContent=score+"/"+total;$("avgAccuracy").textContent=avg+"%";$("resultMessage").textContent=score===total?"Flawless sprint. Every phrase completed!":score>=Math.ceil(total*.6)?"Nice pace. Keep practising for more speed and accuracy.":"Keep going. Accuracy first, then build your speed.";const key=mode==="daily"?"ts-daily-"+today():"ts-practice-best",old=Number(localStorage.getItem(key)||0);if(score>old)localStorage.setItem(key,String(score));updateStats();$("retryBtn").textContent=mode==="daily"?"Try daily again":"Play another session"}
+function share(){const total=mode==="daily"?5:round+1;const msg=`Typing Sprint — ${mode==="daily"?"Daily challenge":"Practice"}\nPhrases completed: ${completed}/${total}\nAverage accuracy: ${completed?Math.round(totalAccuracy/completed):0}%\nCan you beat me? ${location.href}`;if(navigator.share)navigator.share({title:"Typing Sprint",text:msg}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(msg).then(()=>$("shareBtn").textContent="Copied!").catch(()=>{});else $("shareBtn").textContent="Sharing unavailable"}
+$("dailyBtn").onclick=()=>start("daily");$("practiceBtn").onclick=()=>start("practice");$("beginBtn").onclick=begin;$("typed").addEventListener("input",onType);$("nextBtn").onclick=next;$("shareBtn").onclick=share;$("homeBtn").onclick=()=>location.href="../../";$("retryBtn").onclick=()=>start(mode);
+updateStats();
+</script></body></html>
