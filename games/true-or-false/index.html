@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="Ten daily true-or-false facts. Make your call, learn something and challenge a friend.">
+<title>True or False Blitz — Viral Games Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1b2a40;--line:#35445a;--text:#f4f7fb;--muted:#a9b5c8;--accent:#9bf06b;--green:#69df9a;--red:#ff7d83}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0%,#263d55 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(680px,92%);margin:0 auto;padding:34px 0 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:850}a{color:var(--muted);text-decoration:none}a:hover{color:var(--accent)}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.02;margin:28px 0 8px}p{color:var(--muted)}.intro{margin:0 0 24px}
+.panel{background:linear-gradient(145deg,#1d2b41,#172235);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,5vw,30px);margin-top:20px}
+.modes{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#24354d;color:var(--text);padding:12px 16px;border-radius:12px;font:inherit;font-weight:750;cursor:pointer}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#15220f;border-color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem}.track{height:7px;background:#0d1726;border-radius:20px;overflow:hidden;margin:12px 0 24px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.statement{font-size:clamp(1.35rem,5vw,2rem);line-height:1.3;font-weight:800;min-height:120px;display:flex;align-items:center;margin:8px 0 22px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{padding:18px 12px;font-size:1.1rem}.feedback{min-height:58px;margin:18px 0 0;padding:12px;border-radius:12px;background:#111d2e;color:var(--muted)}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}.score{font-size:3.2rem;line-height:1;font-weight:900;color:var(--accent)}.small{font-size:.85rem;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.stat{padding:14px;background:#111d2e;border-radius:12px}.stat strong{display:block;font-size:1.3rem}
+footer{text-align:center;color:#8290a5;font-size:.8rem;margin-top:30px}
+@media(max-width:440px){.top{align-items:flex-start}.answers{gap:8px}.answer{padding:16px 8px}}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">Viral Games Studio</div><a href="../../">← All games</a></div>
+<h1>True or<br>False Blitz</h1>
+<p class="intro">Ten quick claims. Trust what you know, question what you don't, and see how sharp your facts are.</p>
+<section class="panel" id="start">
+<div class="modes"><button class="btn primary" id="dailyBtn">Daily challenge · 10</button><button class="btn" id="practiceBtn">Practice mode</button></div>
+<p class="small">The daily questions are the same for everyone on the same local calendar date. Practice uses a shuffled question set.</p>
+<div class="stats"><div class="stat"><span class="small">Daily best</span><strong id="dailyBest">—</strong></div><div class="stat"><span class="small">Practice best</span><strong id="practiceBest">—</strong></div></div>
+</section>
+<section class="panel hidden" id="game">
+<div class="meta"><span id="modeLabel">DAILY CHALLENGE</span><span id="counter">1 / 10</span></div><div class="track"><div class="bar" id="bar"></div></div>
+<div class="statement" id="statement"></div>
+<div class="answers"><button class="btn answer" id="trueBtn">✓ True</button><button class="btn answer" id="falseBtn">✕ False</button></div>
+<div class="feedback" id="feedback" aria-live="polite">Choose your answer.</div>
+<div class="actions"><button class="btn primary hidden" id="nextBtn">Next claim →</button><button class="btn hidden" id="quitBtn">End practice</button></div>
+</section>
+<section class="panel hidden" id="result">
+<div class="small" id="resultMode">DAILY CHALLENGE COMPLETE</div><div class="score" id="finalScore">0/10</div><p id="resultMessage"></p>
+<div class="stats"><div class="stat"><span class="small">Correct</span><strong id="correctCount">0</strong></div><div class="stat"><span class="small">Accuracy</span><strong id="accuracy">0%</strong></div></div>
+<div class="actions"><button class="btn primary" id="shareBtn">Share result ↗</button><button class="btn" id="againBtn">Back to games</button><button class="btn" id="retryBtn">Play again</button></div>
+</section>
+<footer>Quick thinking. Better questions. No account needed.</footer>
+</main>
+<script>
+const bank=[
+{q:"Venus is hotter on average than Mercury.",a:true,e:"Venus has an extremely dense atmosphere that traps heat through a powerful greenhouse effect."},
+{q:"The Great Wall of China is clearly visible from the Moon with the naked eye.",a:false,e:"It is far too narrow to be seen with the naked eye from the Moon."},
+{q:"Octopuses have three hearts.",a:true,e:"Two hearts pump blood to the gills; the third pumps it to the rest of the body."},
+{q:"Lightning is hotter than the surface of the Sun.",a:true,e:"A lightning channel can reach roughly 30,000 kelvin, several times the Sun's visible surface temperature."},
+{q:"A group of flamingos is commonly called a flamboyance.",a:true,e:"Flamboyance is an established collective noun for flamingos."},
+{q:"Humans have 206 bones at every age.",a:false,e:"Babies are born with more separate bones; some fuse as they grow. 206 is the usual adult count."},
+{q:"The Pacific Ocean is larger than all Earth's land area combined.",a:true,e:"The Pacific covers more area than all the continents and islands combined."},
+{q:"Sound travels faster through water than through air.",a:true,e:"Sound generally travels much faster through water because its particles are more closely coupled."},
+{q:"Bats are blind.",a:false,e:"Bats can see; many species also use echolocation."},
+{q:"A day on Venus is longer than its year.",a:true,e:"Venus rotates very slowly: one rotation takes longer than one orbit around the Sun."},
+{q:"Sharks are mammals.",a:false,e:"Sharks are fish. They breathe through gills and have skeletons made mainly of cartilage."},
+{q:"The chemical symbol for gold is Au.",a:true,e:"Au comes from the Latin word aurum."},
+{q:"The Sahara is the largest desert on Earth.",a:false,e:"Antarctica is the largest desert; deserts are defined by low precipitation, not heat."},
+{q:"An adult human usually has four lungs.",a:false,e:"Humans normally have two lungs."},
+{q:"Bananas are berries in botanical terms.",a:true,e:"Botanically, bananas develop from a single flower ovary and fit the definition of a berry."},
+{q:"The shortest month always has exactly 28 days.",a:false,e:"February has 29 days in leap years."},
+{q:"The Eiffel Tower can become slightly taller in hot weather.",a:true,e:"Heat causes the iron structure to expand slightly."},
+{q:"Penguins live naturally at the North Pole.",a:false,e:"Wild penguins are native to the Southern Hemisphere, not the Arctic."},
+{q:"Water expands when it freezes.",a:true,e:"Ice is less dense than liquid water, which is why it floats."},
+{q:"The human body contains more bacterial cells than human cells by a factor of ten.",a:false,e:"Older estimates claimed ten to one; current estimates put the numbers in roughly the same order of magnitude."},
+{q:"A snail can sleep for unusually long periods under some conditions.",a:true,e:"Some land snails can enter prolonged dormancy during unfavorable conditions."},
+{q:"Mount Everest is the closest point on Earth to the Moon.",a:false,e:"Distance to the Moon changes constantly; Everest is not meaningfully the closest point."},
+{q:"The letter Q does not appear in any U.S. state name.",a:true,e:"None of the 50 U.S. state names contains the letter Q."},
+{q:"An ostrich can fly.",a:false,e:"Ostriches are flightless birds, though they are powerful runners."},
+{q:"The Sun is a star.",a:true,e:"The Sun is the star at the center of our solar system."},
+{q:"A light-year measures time.",a:false,e:"A light-year is a unit of distance: how far light travels in one year."},
+{q:"Some turtles can absorb oxygen through tissues near their rear end.",a:true,e:"Certain freshwater turtles can perform cloacal respiration while underwater."},
+{q:"All planets in our solar system have moons.",a:false,e:"Mercury and Venus have no natural moons."},
+{q:"The human heart has four chambers.",a:true,e:"There are two atria and two ventricles."},
+{q:"Glass is a very slow-moving liquid at room temperature.",a:false,e:"Glass is an amorphous solid; old window panes are uneven because of historical manufacturing methods."},
+{q:"The Amazon River carries more water than any other river.",a:true,e:"The Amazon has the greatest average discharge of any river."},
+{q:"Tomatoes are botanically fruits.",a:true,e:"A tomato develops from a flower's ovary and contains seeds."}
+];
+const $=id=>document.getElementById(id);
+let mode="daily",deck=[],index=0,score=0,locked=false,practiceSeen=new Set();
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function shuffle(arr,rand=Math.random){let x=[...arr];for(let i=x.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function bestKey(){return mode==="daily"?"tf-daily-best-"+today():"tf-practice-best"}
+function updateStats(){$("dailyBest").textContent=localStorage.getItem("tf-daily-best-"+today())??"—";$("practiceBest").textContent=localStorage.getItem("tf-practice-best")??"—"}
+function start(which){mode=which;index=0;score=0;locked=false;practiceSeen=new Set();if(mode==="daily"){const r=rng(hash("true-false-"+today()));deck=shuffle(bank,r).slice(0,10)}else{deck=shuffle(bank);practiceSeen=new Set(deck.slice(0,10).map(x=>bank.indexOf(x)))}$("start").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");$("modeLabel").textContent=mode==="daily"?"DAILY CHALLENGE":"PRACTICE MODE";$("quitBtn").classList.toggle("hidden",mode!=="practice");show()}
+function show(){locked=false;const item=deck[index];$("statement").textContent=item.q;$("counter").textContent=(index+1)+" / "+(mode==="daily"?10:deck.length);$("bar").style.width=(index/(mode==="daily"?10:deck.length)*100)+"%";$("feedback").textContent="Choose your answer.";$("feedback").className="feedback";$("trueBtn").disabled=false;$("falseBtn").disabled=false;$("nextBtn").classList.add("hidden")}
+function answer(value){if(locked)return;locked=true;const item=deck[index],correct=value===item.a;if(correct)score++;$("trueBtn").disabled=true;$("falseBtn").disabled=true;$("feedback").className="feedback "+(correct?"good":"bad");$("feedback").textContent=(correct?"Correct. ":"Not quite. ")+(item.a?"TRUE — ":"FALSE — ")+item.e;$("nextBtn").textContent=index===(mode==="daily"?9:deck.length-1)?"See result →":"Next claim →";$("nextBtn").classList.remove("hidden")}
+function next(){if(!locked)return;if(index<(mode==="daily"?9:deck.length-1)){index++;show()}else finish()}
+function finish(){const total=index+1;const pct=Math.round(score/total*100);$("game").classList.add("hidden");$("result").classList.remove("hidden");$("resultMode").textContent=mode==="daily"?"DAILY CHALLENGE COMPLETE":"PRACTICE SESSION COMPLETE";$("finalScore").textContent=score+"/"+total;$("correctCount").textContent=score;$("accuracy").textContent=pct+"%";$("resultMessage").textContent=pct===100?"Perfect run. You knew your facts!":pct>=70?"Great work. A few facts still had tricks.":pct>=40?"Good effort. Now you know a few more things.":"Keep going — every answer is a chance to learn.";const key=bestKey(),old=Number(localStorage.getItem(key)||0);if(score>old)localStorage.setItem(key,String(score));updateStats();$("retryBtn").textContent=mode==="daily"?"Try daily again":"Play another round"}
+function share(){const total=index+1;const msg="True or False Blitz — "+(mode==="daily"?"Daily challenge":"Practice")+"
+Score: "+score+"/"+total+"
+Can you beat me? "+location.href; if(navigator.share)navigator.share({title:"True or False Blitz",text:msg}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(msg).then(()=>$("shareBtn").textContent="Copied!").catch(()=>{})}else{$("shareBtn").textContent="Sharing unavailable"}}
+$("dailyBtn").onclick=()=>start("daily");$("practiceBtn").onclick=()=>start("practice");$("trueBtn").onclick=()=>answer(true);$("falseBtn").onclick=()=>answer(false);$("nextBtn").onclick=next;$("quitBtn").onclick=finish;$("shareBtn").onclick=share;$("againBtn").onclick=()=>location.href="../../";$("retryBtn").onclick=()=>start(mode);
+updateStats();
+</script></body></html>
