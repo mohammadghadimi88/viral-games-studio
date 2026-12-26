@@ -40,6 +40,7 @@ h1{text-align:center;font-size:clamp(2.2rem,7vw,3.8rem);margin:28px 0 3px;line-h
 <p class="note">Figures are rounded approximations for gameplay. Animal weights vary by sex, age and subspecies. Your personal stats are stored only in this browser.</p>
 </main>
 <script>
+
 const $=id=>document.getElementById(id);
 const groups=[
 { name:'Planet, moon & dwarf planet diameters',unit:'km · mean diameter',items:[['Jupiter',139820],['Saturn',116460],['Uranus',50724],['Neptune',49244],['Earth',12742],['Venus',12104],['Mars',6779],['Mercury',4880],['Pluto',2377],['Eris',2326],['Ceres',946],['Ganymede',5268],['Titan',5150],['Callisto',4821],['Io',3643],['Earth’s Moon',3475],['Europa',3122],['Triton',2707],['Titania',1578],['Rhea',1528],['Oberon',1523],['Iapetus',1469]]},
@@ -47,7 +48,10 @@ const groups=[
 { name:'Country areas',unit:'km² · total area',items:[['Russia',17098246],['Canada',9984670],['United States',9833517],['China',9596960],['Brazil',8515767],['Australia',7692024],['India',3287263],['Argentina',2780400],['Kazakhstan',2724900],['Algeria',2381741],['Democratic Republic of the Congo',2344858],['Saudi Arabia',2149690],['Mexico',1964375],['Indonesia',1904569],['Sudan',1861484],['Libya',1759540],['Iran',1648195]]},
 { name:'Animal weights',unit:'kg · approximate adult weight',items:[['African bush elephant',5000],['White rhinoceros',2000],['Hippopotamus',1500],['Giraffe',1100],['Domestic cattle',650],['Dromedary camel',500],['Polar bear',450],['Grizzly bear',300],['Tiger',220],['Lion',190],['Gorilla',160],['Ostrich',110],['Red kangaroo',85],['Giant panda',100],['Gray wolf',40],['Cheetah',50],['Leopard',60],['Human adult',70],['Capybara',50],['Beaver',25],['Domestic cat',4],['Red fox',6],['European hedgehog',1]]}
 ];
-const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};\nconst params=new URLSearchParams(location.search);\nconst requestedDate=params.get('challenge');\nconst today=/^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDate||'')?requestedDate:localDate();
+const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const params=new URLSearchParams(location.search);
+const requestedDate=params.get('challenge');
+const today=/^\d{4}-\d{2}-\d{2}$/.test(requestedDate||'')?requestedDate:localDate();
 let mode='daily',deck=[],round=0,score=0,lastStreak=0,locked=false,current=null,next=null,practiceBest=Number(localStorage.getItem('hl-world-best')||0),dailyBest=Number(localStorage.getItem('hl-world-daily-best')||0),dailyCount=Number(localStorage.getItem('hl-world-daily-count')||0),dailyDone=localStorage.getItem('hl-world-done-'+today)==='1';
 $('best').textContent=practiceBest;$('dailyBest').textContent=dailyBest?dailyBest+'/10':'—';$('dailyCount').textContent=dailyCount;
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -99,4 +103,5 @@ $('shareImage').addEventListener('click',()=>{
 });
 $('share').addEventListener('click',async()=>{const squares=mode==='daily'?'🟩'.repeat(score)+'⬜'.repeat(10-score):'🔥 Best streak: '+Math.max(score,lastStreak,practiceBest);const text='Higher or Lower · '+(mode==='daily'?'Daily challenge':'Practice')+'\n'+squares+'\nCan you beat my score?';const data={title:'Higher or Lower — World Facts',text,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(text+'\n'+location.href);$('message').textContent='Result copied. Challenge a friend!'}}catch(e){}});
 start('daily');
+
 </script></body></html>
