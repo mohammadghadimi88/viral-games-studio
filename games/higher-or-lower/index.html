@@ -33,7 +33,7 @@ h1{text-align:center;font-size:clamp(2.2rem,7vw,3.8rem);margin:28px 0 3px;line-h
 </section>
 <div class="actions"><button id="higher">↑ Higher</button><button id="lower">↓ Lower</button></div>
 <div class="message" id="message">Will the next value be higher or lower?</div>
-<div class="bottom"><button class="secondary" id="continue" hidden>Next round →</button><button class="secondary" id="share">Share result ↗</button><button class="secondary" id="shareImage">Share score card ▣</button><button class="secondary" id="restart">Restart</button></div>
+<div class="bottom"><button class="secondary" id="continue" hidden>Next round →</button><button class="secondary" id="share">Share result ↗</button><button class="secondary" id="shareImage">Share score card ▣</button><button class="secondary" id="challenge">Challenge a friend ↗</button><button class="secondary" id="restart">Restart</button></div>
 <p class="how">Choose the larger or smaller value. Daily challenge gives everyone the same 10-round quiz. Practice lets you keep playing and build a streak.</p>
 <div class="sources">Data references: <a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener">NASA planets</a> · <a href="https://www.britannica.com/science/mountain-landform/Worlds-highest-mountain" target="_blank" rel="noopener">Britannica mountains</a> · <a href="https://www.cia.gov/the-world-factbook/" target="_blank" rel="noopener">CIA World Factbook</a></div>
 <p class="note">Figures are rounded approximations for gameplay. This prototype stores your best score only in this browser.</p>
@@ -45,7 +45,7 @@ const groups=[
 { name:'Mountain elevations',unit:'m · above sea level',items:[['Mount Everest',8849],['K2',8611],['Kangchenjunga',8586],['Lhotse',8516],['Makalu',8485],['Cho Oyu',8188],['Dhaulagiri I',8167],['Manaslu',8163],['Nanga Parbat',8126],['Annapurna I',8091],['Gasherbrum I',8080]]},
 { name:'Country areas',unit:'km² · total area',items:[['Russia',17098246],['Canada',9984670],['United States',9833517],['China',9596960],['Brazil',8515767],['Australia',7692024],['India',3287263],['Argentina',2780400],['Kazakhstan',2724900],['Algeria',2381741],['Democratic Republic of the Congo',2344858]]}
 ];
-const today=new Date().toISOString().slice(0,10);
+const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};\nconst params=new URLSearchParams(location.search);\nconst requestedDate=params.get('challenge');\nconst today=/^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDate||'')?requestedDate:localDate();
 let mode='daily',deck=[],round=0,score=0,lastStreak=0,locked=false,current=null,next=null,practiceBest=Number(localStorage.getItem('hl-world-best')||0),dailyDone=localStorage.getItem('hl-world-done')===today;
 $('best').textContent=practiceBest;
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -65,6 +65,14 @@ else{$('continue').hidden=false;$('continue').textContent='Next round →';}
 function advance(){if(mode==='daily'&&round>=10){start('daily');return}if(mode==='daily'){round++;current=next;next=deck[round];render()}else{current=next;let pool=window.activeGroup.items.filter(x=>x[0]!==current[0]);next=pool[Math.floor(Math.random()*pool.length)];render()}}
 $('higher').addEventListener('click',()=>finishRound('higher'));$('lower').addEventListener('click',()=>finishRound('lower'));$('continue').addEventListener('click',advance);$('dailyMode').addEventListener('click',()=>start('daily'));$('practiceMode').addEventListener('click',()=>start('practice'));$('restart').addEventListener('click',()=>start(mode));
 
+
+$('challenge').addEventListener('click',async()=>{
+ const url=new URL(location.href);url.searchParams.set('challenge',today);
+ const message='I challenge you to beat my Higher or Lower daily score! Play the same 10 questions: '+url.toString();
+ try{if(navigator.share){await navigator.share({title:'Higher or Lower Challenge',text:message,url:url.toString()})}
+ else{await navigator.clipboard.writeText(message);$('message').textContent='Challenge link copied. Send it to a friend!'}}
+ catch(e){$('message').textContent='Copy this challenge link: '+url.toString()}
+});
 $('shareImage').addEventListener('click',()=>{
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
  const ctx=canvas.getContext('2d');
