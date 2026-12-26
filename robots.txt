@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohammadghadimi88.github.io/viral-games-studio/sitemap.xml
