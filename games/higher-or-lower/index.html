@@ -33,7 +33,7 @@ h1{text-align:center;font-size:clamp(2.2rem,7vw,3.8rem);margin:28px 0 3px;line-h
 </section>
 <div class="actions"><button id="higher">↑ Higher</button><button id="lower">↓ Lower</button></div>
 <div class="message" id="message">Will the next value be higher or lower?</div>
-<div class="bottom"><button class="secondary" id="continue" hidden>Next round →</button><button class="secondary" id="share">Share result ↗</button><button class="secondary" id="restart">Restart</button></div>
+<div class="bottom"><button class="secondary" id="continue" hidden>Next round →</button><button class="secondary" id="share">Share result ↗</button><button class="secondary" id="shareImage">Share score card ▣</button><button class="secondary" id="restart">Restart</button></div>
 <p class="how">Choose the larger or smaller value. Daily challenge gives everyone the same 10-round quiz. Practice lets you keep playing and build a streak.</p>
 <div class="sources">Data references: <a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener">NASA planets</a> · <a href="https://www.britannica.com/science/mountain-landform/Worlds-highest-mountain" target="_blank" rel="noopener">Britannica mountains</a> · <a href="https://www.cia.gov/the-world-factbook/" target="_blank" rel="noopener">CIA World Factbook</a></div>
 <p class="note">Figures are rounded approximations for gameplay. This prototype stores your best score only in this browser.</p>
@@ -64,6 +64,29 @@ else{$('continue').hidden=false;$('continue').textContent='Next round →';}
 }
 function advance(){if(mode==='daily'&&round>=10){start('daily');return}if(mode==='daily'){round++;current=next;next=deck[round];render()}else{current=next;let pool=window.activeGroup.items.filter(x=>x[0]!==current[0]);next=pool[Math.floor(Math.random()*pool.length)];render()}}
 $('higher').addEventListener('click',()=>finishRound('higher'));$('lower').addEventListener('click',()=>finishRound('lower'));$('continue').addEventListener('click',advance);$('dailyMode').addEventListener('click',()=>start('daily'));$('practiceMode').addEventListener('click',()=>start('practice'));$('restart').addEventListener('click',()=>start(mode));
+
+$('shareImage').addEventListener('click',()=>{
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
+ const ctx=canvas.getContext('2d');
+ const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#263f5c');bg.addColorStop(1,'#101827');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ ctx.fillStyle='#9bf06b';ctx.font='bold 34px system-ui';ctx.textAlign='center';ctx.fillText('VIRAL GAMES STUDIO',540,150);
+ ctx.fillStyle='#f5f7fb';ctx.font='bold 82px system-ui';ctx.fillText('HIGHER OR LOWER',540,310);
+ ctx.fillStyle='#aab6c8';ctx.font='36px system-ui';ctx.fillText(mode==='daily'?'DAILY CHALLENGE':'PRACTICE MODE',540,390);
+ const result=mode==='daily'?score+'/10':Math.max(score,lastStreak,practiceBest)+' BEST STREAK';
+ ctx.fillStyle='#9bf06b';ctx.font='bold 150px system-ui';ctx.fillText(result,540,680);
+ if(mode==='daily'){ctx.font='70px system-ui';ctx.fillText('🟩'.repeat(score)+'⬜'.repeat(10-score),540,820);}
+ ctx.fillStyle='#f5f7fb';ctx.font='bold 42px system-ui';ctx.fillText('CAN YOU BEAT MY SCORE?',540,1050);
+ ctx.fillStyle='#aab6c8';ctx.font='30px system-ui';ctx.fillText('Play free · No sign-up',540,1130);
+ ctx.fillStyle='#8dc5ff';ctx.font='26px system-ui';ctx.fillText(location.host+'/viral-games-studio',540,1220);
+ canvas.toBlob(async blob=>{
+  if(!blob){$('message').textContent='Could not create score card on this device.';return}
+  const file=new File([blob],'higher-or-lower-score.png',{type:'image/png'});
+  try{
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My Higher or Lower score',text:'Can you beat my score?'})}
+   else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='higher-or-lower-score.png';a.click();URL.revokeObjectURL(url);$('message').textContent='Score card saved. Share it with your friends!'}
+  }catch(e){}
+ },'image/png');
+});
 $('share').addEventListener('click',async()=>{const squares=mode==='daily'?'🟩'.repeat(score)+'⬜'.repeat(10-score):'🔥 Best streak: '+Math.max(score,lastStreak,practiceBest);const text='Higher or Lower · '+(mode==='daily'?'Daily challenge':'Practice')+'\n'+squares+'\nCan you beat my score?';const data={title:'Higher or Lower — World Facts',text,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(text+'\n'+location.href);$('message').textContent='Result copied. Challenge a friend!'}}catch(e){}});
 start('daily');
 </script></body></html>
