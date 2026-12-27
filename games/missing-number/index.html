@@ -42,6 +42,8 @@ const safeStorage = (() => {
   };
 })();
 
+function safeReadSet(key){try{const value=JSON.parse(safeStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value:[])}catch(_){return new Set()}}
+
 const $=id=>document.getElementById(id);
 const bank=[
 { s:[2,4,6,8],a:10,o:[9,10,11,12],e:'Add 2 each time.'},
@@ -98,7 +100,7 @@ bank.push(
 {s:[3,8,15,24],a:35,o:[32,34,35,36],e:'Add 5, then 7, then 9, then 11.'},
 {s:[10,20,40,80],a:160,o:[120,140,160,180],e:'Multiply by 2 each time.'}
 );
-let mode='daily',deck=[],index=0,score=0,locked=false,lastResult='',best=Number(safeStorage.getItem('missing-number-best')||0),practiceDeck=[],practiceIndex=0,lastPracticeIndex=-1,practiceSeen=new Set(JSON.parse(safeStorage.getItem('missing-number-practice-seen')||'[]'));$('best').textContent=best+'/10';
+let mode='daily',deck=[],index=0,score=0,locked=false,lastResult='',best=Number(safeStorage.getItem('missing-number-best')||0),practiceDeck=[],practiceIndex=0,lastPracticeIndex=-1,practiceSeen=safeReadSet('missing-number-practice-seen');$('best').textContent=best+'/10';
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function shuffled(arr,r){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
