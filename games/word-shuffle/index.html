@@ -17,6 +17,30 @@
 <section class="card"><div class="label" id="modeLabel">TODAY'S CHALLENGE</div><div class="scramble" id="scramble">—</div><p class="clue" id="clue">Loading word…</p><input class="entry" id="answer" maxlength="18" autocomplete="off" autocapitalize="characters" placeholder="TYPE YOUR ANSWER"><button class="primary" id="check">Check word</button><div class="message" id="message" aria-live="polite">Five words. One point for each correct answer.</div><button class="secondary hidden" id="next">Next word →</button></section>
 <div class="actions"><button class="secondary" id="reveal">Reveal answer</button><button class="secondary" id="share">Share result ↗</button></div><p class="note">Daily mode gives everyone the same five words. Practice mode keeps going with random words. Your best score is saved on this device.</p></main>
 <script>
+const safeStorage = (() => {
+  const memory = new Map();
+  let storage = null;
+  try { storage = window.localStorage; } catch (_) {}
+  return {
+    getItem(key) {
+      try { const value = storage ? storage.getItem(key) : null; return value === null ? (memory.has(key) ? memory.get(key) : null) : value; }
+      catch (_) { return memory.has(key) ? memory.get(key) : null; }
+    },
+    setItem(key, value) {
+      const text = String(value); memory.set(key, text);
+      try { if (storage) storage.setItem(key, text); } catch (_) {}
+    },
+    removeItem(key) {
+      memory.delete(key);
+      try { if (storage) storage.removeItem(key); } catch (_) {}
+    },
+    clear() {
+      memory.clear();
+      try { if (storage) storage.clear(); } catch (_) {}
+    }
+  };
+})();
+
 const $=id=>document.getElementById(id);
 const words=[
 ['planet','A large object that orbits a star.'],['garden','A place where flowers and vegetables grow.'],['puzzle','A game that tests your thinking.'],['bridge','A structure built to cross a river or road.'],['rocket','A vehicle designed for space travel.'],['forest','A large area covered with trees.'],['camera','A device used to take photographs.'],['island','Land surrounded by water.'],['window','An opening in a wall, usually with glass.'],['silver','A shiny precious metal.'],
@@ -66,19 +90,19 @@ const words=[
 ["marble","A hard stone often used in sculpture."],
 ["market","A place where people buy and sell goods."]
 ];
-let mode='daily',deck=[],index=0,score=0,done=false,practiceUsed=new Set(JSON.parse(localStorage.getItem('word-shuffle-practice-seen')||'[]')),lastResult='';
-const key='word-shuffle-best',best=Number(localStorage.getItem(key)||0);$('best').textContent=best;
+let mode='daily',deck=[],index=0,score=0,done=false,practiceUsed=new Set(JSON.parse(safeStorage.getItem('word-shuffle-practice-seen')||'[]')),lastResult='';
+const key='word-shuffle-best',best=Number(safeStorage.getItem(key)||0);$('best').textContent=best;
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function dailyDeck(){let a=words.map((_,i)=>i),r=rng(hash(new Date().toLocaleDateString('en-CA')));for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5)}
 function scramble(word,seed){let a=word.split(''),r=rng(seed);for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.join('')===word)[a[0],a[1]]=[a[1],a[0]];return a.join('').toUpperCase()}
 function start(m){mode=m;index=0;score=0;done=false;deck=m==='daily'?dailyDeck():[];$('dailyTab').classList.toggle('active',m==='daily');$('practiceTab').classList.toggle('active',m==='practice');$('modeLabel').textContent=m==='daily'?"TODAY'S CHALLENGE":'PRACTICE MODE';$('answer').disabled=false;$('check').classList.remove('hidden');$('next').classList.add('hidden');show()}
-function choose(){if(mode==='daily')return words[deck[index]];let remaining=words.map((_,i)=>i).filter(i=>!practiceUsed.has(i));if(!remaining.length){practiceUsed.clear();localStorage.setItem('word-shuffle-practice-seen','[]');remaining=words.map((_,i)=>i)}const n=remaining[Math.floor(Math.random()*remaining.length)];practiceUsed.add(n);localStorage.setItem('word-shuffle-practice-seen',JSON.stringify([...practiceUsed]));return words[n]}
+function choose(){if(mode==='daily')return words[deck[index]];let remaining=words.map((_,i)=>i).filter(i=>!practiceUsed.has(i));if(!remaining.length){practiceUsed.clear();safeStorage.setItem('word-shuffle-practice-seen','[]');remaining=words.map((_,i)=>i)}const n=remaining[Math.floor(Math.random()*remaining.length)];practiceUsed.add(n);safeStorage.setItem('word-shuffle-practice-seen',JSON.stringify([...practiceUsed]));return words[n]}
 let current;
 function show(){current=choose();$('round').textContent=mode==='daily'?(index+1)+'/5':(index+1);$('score').textContent=score;$('scramble').textContent=scramble(current[0],hash(current[0]+(mode==='daily'?new Date().toDateString():String(Math.random()))));$('clue').textContent=current[1];$('answer').value='';$('answer').focus();$('message').textContent='Unscramble the letters and type your answer.';$('check').classList.remove('hidden');$('next').classList.add('hidden');done=false}
 function normalize(s){return s.toLowerCase().replace(/[^a-z]/g,'')}
 function check(){if(done)return;let val=normalize($('answer').value);if(!val){$('message').textContent='Type your answer first.';return}if(val===current[0]){score++;$('message').textContent='Correct! Nice work.'}else{$('message').textContent='Not quite. The answer was '+current[0].toUpperCase()+'.'}done=true;$('answer').disabled=true;$('check').classList.add('hidden');$('score').textContent=score;if(mode==='daily'&&index===4){finish()}else{$('next').classList.remove('hidden');$('next').textContent=mode==='daily'?'Next word →':'Next word →'}}
-function finish(){let old=Number(localStorage.getItem(key)||0);if(score>old){localStorage.setItem(key,score);$('best').textContent=score}$('message').textContent='Daily challenge complete! You scored '+score+'/5.';lastResult='Word Shuffle daily score: '+score+'/5';$('next').textContent='Play daily again';}
+function finish(){let old=Number(safeStorage.getItem(key)||0);if(score>old){safeStorage.setItem(key,score);$('best').textContent=score}$('message').textContent='Daily challenge complete! You scored '+score+'/5.';lastResult='Word Shuffle daily score: '+score+'/5';$('next').textContent='Play daily again';}
 function next(){if(mode==='daily'&&index===4){start('daily');return}index++;if(mode==='practice'&&practiceUsed.size>=words.length)practiceUsed.clear();show()}
 $('dailyTab').onclick=()=>start('daily');$('practiceTab').onclick=()=>start('practice');$('check').onclick=check;$('next').onclick=next;$('answer').addEventListener('keydown',e=>{if(e.key==='Enter'){if(done)next();else check()}});$('reveal').onclick=()=>{if(done)return;$('answer').value=current[0];$('message').textContent='Answer revealed: '+current[0].toUpperCase();done=true;$('answer').disabled=true;$('check').classList.add('hidden');if(mode==='daily'&&index===4)finish();else{$('next').classList.remove('hidden')}};$('share').onclick=async()=>{let t=(lastResult||'I am playing Word Shuffle!')+'\nPlay: '+location.href;try{if(navigator.share)await navigator.share({title:'Word Shuffle',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Result copied!'}}catch(e){}};start('daily');
 </script>
