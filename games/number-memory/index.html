@@ -63,7 +63,7 @@ const $=id=>document.getElementById(id);
 let mode="daily",round=0,passed=0,sequence="",longest=0,locked=true,seed=1,showTimer=null;
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){const d=new Date();return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
 function getPracticeBest(){const saved=Number(safeStorage.getItem("nm-practice-best-digits")||0);if(saved)return saved;const old=Number(safeStorage.getItem("nm-practice-best")||0);return old?old+2:0}
 function updateStats(){$("dailyBest").textContent=safeStorage.getItem("nm-daily-"+today())??"—";const best=getPracticeBest();$("practiceBest").textContent=best?best+" digits":"—"}
 function makeSequence(length){let s="";for(let i=0;i<length;i++)s+=Math.floor(random()*10);return s}
