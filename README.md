@@ -29,7 +29,7 @@ All games run as static pages. No account or backend is required.
 - Store personal scores locally in the browser.
 - Keep each game independent and portable across static hosts.
 
-## Local preview
+## Launch and feedback\n\nSee [LAUNCH.md](./LAUNCH.md) for a concise project introduction, feedback request and responsible community launch checklist.\n\n## Local preview
 
 Open `index.html` in a browser, or serve this folder with any static file server.
 
