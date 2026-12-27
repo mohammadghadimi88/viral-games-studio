@@ -17,6 +17,30 @@
 <section class="card"><div class="label" id="modeLabel">TODAY'S CHALLENGE</div><div class="question" id="question">Which one does not belong?</div><p class="hint" id="hint">Choose the odd one out.</p><div class="choices" id="choices"></div><div class="message" id="message" aria-live="polite">Five rounds. Choose one answer in each round.</div><button class="primary hidden" id="next">Next round →</button></section>
 <div class="actions"><button class="secondary" id="share">Share result ↗</button><button class="secondary" id="again">Restart</button></div><p class="note">Daily mode gives everyone the same five puzzles. Practice mode keeps going. Your best daily score is saved on this device.</p></main>
 <script>
+const safeStorage = (() => {
+  const memory = new Map();
+  let storage = null;
+  try { storage = window.localStorage; } catch (_) {}
+  return {
+    getItem(key) {
+      try { const value = storage ? storage.getItem(key) : null; return value === null ? (memory.has(key) ? memory.get(key) : null) : value; }
+      catch (_) { return memory.has(key) ? memory.get(key) : null; }
+    },
+    setItem(key, value) {
+      const text = String(value); memory.set(key, text);
+      try { if (storage) storage.setItem(key, text); } catch (_) {}
+    },
+    removeItem(key) {
+      memory.delete(key);
+      try { if (storage) storage.removeItem(key); } catch (_) {}
+    },
+    clear() {
+      memory.clear();
+      try { if (storage) storage.clear(); } catch (_) {}
+    }
+  };
+})();
+
 const $=id=>document.getElementById(id);
 const puzzles=[
 {hint:'Which one is not a planet?',items:['Mars','Venus','Sirius','Jupiter'],odd:'Sirius',why:'Sirius is a star. The others are planets.'},
@@ -69,17 +93,17 @@ const puzzles=[
 {hint:"Which one is not a citrus fruit?",items:["Lemon","Lime","Grapefruit","Pear"],odd:"Pear",why:"A pear is not a citrus fruit."},
 {hint:"Which one is not a natural landform?",items:["Crater","Valley","Mountain","Keyboard"],odd:"Keyboard",why:"A keyboard is a device for typing, not a landform."}
 ];
-let mode='daily',deck=[],index=0,score=0,locked=false,best=Number(localStorage.getItem('odd-one-out-best')||0),last='',practiceDeck=[],practiceIndex=0,lastPracticeIndex=-1,practiceSeen=new Set(JSON.parse(localStorage.getItem('odd-one-out-practice-seen')||'[]'));
+let mode='daily',deck=[],index=0,score=0,locked=false,best=Number(safeStorage.getItem('odd-one-out-best')||0),last='',practiceDeck=[],practiceIndex=0,lastPracticeIndex=-1,practiceSeen=new Set(JSON.parse(safeStorage.getItem('odd-one-out-practice-seen')||'[]'));
 $('best').textContent=best+'/5';
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function shuffled(arr,r){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(m){mode=m;index=0;score=0;locked=false;deck=shuffled(puzzles.map((_,i)=>i),rng(hash(new Date().toLocaleDateString('en-CA')))).slice(0,5);if(m==='practice'){let remaining=puzzles.map((_,i)=>i).filter(i=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();localStorage.setItem('odd-one-out-practice-seen','[]');remaining=puzzles.map((_,i)=>i)}practiceDeck=shuffled(remaining,Math.random);practiceIndex=0;if(practiceDeck[0]===lastPracticeIndex&&practiceDeck.length>1)[practiceDeck[0],practiceDeck[1]]=[practiceDeck[1],practiceDeck[0]]}$('dailyTab').classList.toggle('active',m==='daily');$('practiceTab').classList.toggle('active',m==='practice');$('modeLabel').textContent=m==='daily'?"TODAY'S CHALLENGE":'PRACTICE MODE';$('score').textContent=0;show()}
-function current(){if(mode==='daily')return puzzles[deck[index]];if(practiceIndex>=practiceDeck.length){let remaining=puzzles.map((_,i)=>i).filter(i=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();localStorage.setItem('odd-one-out-practice-seen','[]');remaining=puzzles.map((_,i)=>i)}practiceDeck=shuffled(remaining,Math.random);practiceIndex=0;if(practiceDeck[0]===lastPracticeIndex&&practiceDeck.length>1)[practiceDeck[0],practiceDeck[1]]=[practiceDeck[1],practiceDeck[0]]}lastPracticeIndex=practiceDeck[practiceIndex++];practiceSeen.add(lastPracticeIndex);localStorage.setItem('odd-one-out-practice-seen',JSON.stringify([...practiceSeen]));return puzzles[lastPracticeIndex]}
+function start(m){mode=m;index=0;score=0;locked=false;deck=shuffled(puzzles.map((_,i)=>i),rng(hash(new Date().toLocaleDateString('en-CA')))).slice(0,5);if(m==='practice'){let remaining=puzzles.map((_,i)=>i).filter(i=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();safeStorage.setItem('odd-one-out-practice-seen','[]');remaining=puzzles.map((_,i)=>i)}practiceDeck=shuffled(remaining,Math.random);practiceIndex=0;if(practiceDeck[0]===lastPracticeIndex&&practiceDeck.length>1)[practiceDeck[0],practiceDeck[1]]=[practiceDeck[1],practiceDeck[0]]}$('dailyTab').classList.toggle('active',m==='daily');$('practiceTab').classList.toggle('active',m==='practice');$('modeLabel').textContent=m==='daily'?"TODAY'S CHALLENGE":'PRACTICE MODE';$('score').textContent=0;show()}
+function current(){if(mode==='daily')return puzzles[deck[index]];if(practiceIndex>=practiceDeck.length){let remaining=puzzles.map((_,i)=>i).filter(i=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();safeStorage.setItem('odd-one-out-practice-seen','[]');remaining=puzzles.map((_,i)=>i)}practiceDeck=shuffled(remaining,Math.random);practiceIndex=0;if(practiceDeck[0]===lastPracticeIndex&&practiceDeck.length>1)[practiceDeck[0],practiceDeck[1]]=[practiceDeck[1],practiceDeck[0]]}lastPracticeIndex=practiceDeck[practiceIndex++];practiceSeen.add(lastPracticeIndex);safeStorage.setItem('odd-one-out-practice-seen',JSON.stringify([...practiceSeen]));return puzzles[lastPracticeIndex]}
 let p;
 function show(){p=current();locked=false;$('round').textContent=mode==='daily'?(index+1)+'/5':(index+1);$('score').textContent=score;$('hint').textContent=p.hint;$('message').textContent='Choose the one that does not belong.';$('next').classList.add('hidden');$('choices').innerHTML='';let opts=shuffled(p.items,rng(hash(p.items.join('|')+index+(mode==='daily'?'daily':String(Math.random())))));opts.forEach(item=>{let b=document.createElement('button');b.className='choice';b.textContent=item;b.onclick=()=>answer(item,b);$('choices').appendChild(b)})}
 function answer(item,button){if(locked)return;locked=true;let correct=item===p.odd;if(correct)score++;[...$('choices').children].forEach(b=>{b.disabled=true;if(b.textContent===p.odd)b.classList.add('correct');else if(b===button)b.classList.add('wrong')});$('score').textContent=score;$('message').textContent=(correct?'Correct! ':'Not quite. ')+p.why;if(mode==='daily'&&index===4){finish()}else{$('next').classList.remove('hidden')}}
-function finish(){if(score>best){best=score;localStorage.setItem('odd-one-out-best',best);$('best').textContent=best+'/5'}$('message').textContent='Daily challenge complete! You scored '+score+'/5.';last='Odd One Out daily challenge: '+score+'/5.';$('next').textContent='Play daily again'}
+function finish(){if(score>best){best=score;safeStorage.setItem('odd-one-out-best',best);$('best').textContent=best+'/5'}$('message').textContent='Daily challenge complete! You scored '+score+'/5.';last='Odd One Out daily challenge: '+score+'/5.';$('next').textContent='Play daily again'}
 function next(){if(!locked)return;if(mode==='daily'&&index===4){start('daily');return}index++;show()}
 $('dailyTab').onclick=()=>start('daily');$('practiceTab').onclick=()=>start('practice');$('next').onclick=next;$('again').onclick=()=>start(mode);$('share').onclick=async()=>{let t=(last||'I am playing Odd One Out!')+'\nPlay: '+location.href;try{if(navigator.share)await navigator.share({title:'Odd One Out',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Result copied!'}}catch(e){}};start('daily');
 </script>
