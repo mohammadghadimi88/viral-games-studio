@@ -42,7 +42,9 @@ const safeStorage = (() => {
   };
 })();
 
-const $=id=>document.getElementById(id);let mode='daily',secret='',tries=0,solved=0,finished=false,lastResult='',practiceUsed=new Set(JSON.parse(safeStorage.getItem('codebreaker-practice-used')||'[]'));let best=safeStorage.getItem('codebreaker-best'),practiceBest=safeStorage.getItem('codebreaker-practice-best');$('best').textContent=best===null?'—':best+'/8';$('practiceBest').textContent=practiceBest===null?'—':practiceBest+'/8';
+function safeReadSet(key){try{const value=JSON.parse(safeStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value:[])}catch(_){return new Set()}}
+
+const $=id=>document.getElementById(id);let mode='daily',secret='',tries=0,solved=0,finished=false,lastResult='',practiceUsed=safeReadSet('codebreaker-practice-used');let best=safeStorage.getItem('codebreaker-best'),practiceBest=safeStorage.getItem('codebreaker-practice-best');$('best').textContent=best===null?'—':best+'/8';$('practiceBest').textContent=practiceBest===null?'—':practiceBest+'/8';
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function today(){const d=new Date();return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
 function makeCode(seed){let digits='0123456789'.split(''),r=seed?()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}:Math.random;for(let i=digits.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[digits[i],digits[j]]=[digits[j],digits[i]]}return digits.slice(0,4).join('')}
