@@ -42,7 +42,7 @@ const safeStorage = (() => {
   };
 })();
 
-const $=id=>document.getElementById(id);let state='idle',round=0,times=[],timer=null,goAt=0,best=Number(safeStorage.getItem('reaction-race-best')||0),lastAverage=null,mode='race';
+const $=id=>document.getElementById(id);let state='idle',round=0,times=[],timer=null,goAt=0,raceBest=Number(safeStorage.getItem('reaction-race-best')||0),practiceBest=Number(safeStorage.getItem('reaction-endless-best')||0),best=raceBest,lastAverage=null,mode='race';
 $('best').textContent=best?best+' ms':'—';
 function avg(){return Math.round(times.reduce((a,b)=>a+b,0)/times.length)}
 function update(){const visible=mode==='endless'?times.slice(-5):times;$('round').textContent=mode==='endless'?round+'/∞':round+'/5';$('average').textContent=visible.length?(mode==='endless'&&visible.length===5?Math.round(visible.reduce((a,b)=>a+b,0)/5):avg())+' ms':'—';$('results').innerHTML='';for(let i=0;i<5;i++){let d=document.createElement('div');d.className='result';d.innerHTML=(mode==='endless'?'LAST 5':'ROUND')+'<b>'+(visible[i]?visible[i]+' ms':'—')+'</b>';$('results').appendChild(d)}}
