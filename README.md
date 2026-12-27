@@ -53,7 +53,7 @@ The repository is used for version control and the prototype is published with G
 
 ## Quality status
 
-The project receives lightweight source-level checks, including JavaScript syntax, internal links and basic initialization smoke tests. These checks do not replace testing on real browsers and mobile devices.
+GitHub Actions automatically checks the syntax of every inline JavaScript block in the HTML pages. Additional source reviews are performed during development, but automated link checks, full gameplay tests and real-device browser testing are not yet part of CI.
 
 ## Website and copyright
 
