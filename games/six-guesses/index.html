@@ -34,4 +34,5 @@ window.addEventListener('keydown',e=>{if(e.key==='Enter')submit();else if(e.key=
 $('daily').onclick=()=>start('daily');$('practice').onclick=()=>start('practice');$('restart').onclick=()=>start('practice');
 $('share').onclick=async()=>{let squares=guesses.map(g=>g.colors.map(c=>c==='correct'?'🟩':c==='present'?'🟨':'⬛').join('')).join('\n');let t='Six Guesses · '+(mode==='daily'?today():'Practice')+'\n'+(finished&&guesses.at(-1)?.word===answer?row+'/6':'Not solved')+'\n\n'+squares+'\n'+location.href;try{if(navigator.share)await navigator.share({title:'Six Guesses',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Result copied!'}}catch(e){}};
 start('daily');
-</script></body></html>
+</script><footer style="margin:32px auto 18px;padding:18px 12px;max-width:900px;text-align:center;border-top:1px solid #35445a;color:#8290a5;font:14px/1.7 system-ui,sans-serif"> <a href="../../" style="color:inherit">Viral Games Studio</a> · <a href="https://mgn88.ir/" target="_blank" rel="noopener noreferrer" style="color:inherit">mgn88.ir</a><br>© Viral Games Studio. All rights reserved. All rights belong to <a href="https://mgn88.ir/" target="_blank" rel="noopener noreferrer" style="color:inherit">mgn88.ir</a>.</footer>
+</body></html>
