@@ -20,7 +20,11 @@ All games run as static pages. No account or backend is required.
 12. [Number Memory](./games/number-memory/) — remember the number sequence.
 13. [Typing Sprint](./games/typing-sprint/) — type phrases quickly and accurately.
 
-## About the project\n\nRead the [About page](./about/) for the project's goals, design principles and current limitations.\n\n## Project principles
+## About the project
+
+Read the [About page](./about/) for the project's goals, design principles and current limitations.
+
+## Project principles
 
 - Keep pages fast, lightweight and comfortable on mobile.
 - Prefer text, CSS and interaction; avoid image, video and audio assets.
@@ -29,7 +33,11 @@ All games run as static pages. No account or backend is required.
 - Store personal scores locally in the browser.
 - Keep each game independent and portable across static hosts.
 
-## Launch and feedback\n\nSee [LAUNCH.md](./LAUNCH.md) for a concise project introduction, feedback request and responsible community launch checklist.\n\n## Local preview
+## Launch and feedback
+
+See [LAUNCH.md](./LAUNCH.md) for a concise project introduction, feedback request and responsible community launch checklist.
+
+## Local preview
 
 Open `index.html` in a browser, or serve this folder with any static file server.
 
@@ -46,3 +54,9 @@ The repository is used for version control and the prototype is published with G
 ## Quality status
 
 The project receives lightweight source-level checks, including JavaScript syntax, internal links and basic initialization smoke tests. These checks do not replace testing on real browsers and mobile devices.
+
+## Website and copyright
+
+Project website: https://mgn88.ir
+
+© Viral Games Studio. All rights reserved. All rights to this project belong to **mgn88.ir**.
