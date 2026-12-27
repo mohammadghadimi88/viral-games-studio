@@ -66,6 +66,8 @@ const safeStorage = (() => {
   };
 })();
 
+function safeReadSet(key){try{const value=JSON.parse(safeStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value:[])}catch(_){return new Set()}}
+
 const $=id=>document.getElementById(id);
 const phrases=[
 "Small steps every day can lead to remarkable progress.",
@@ -139,7 +141,7 @@ const phrases=[
 "Better decisions begin with understanding the real problem.",
 "Do the important work before polishing the small details."
 ];
-let mode="daily",deck=[],round=0,completed=0,totalAccuracy=0,started=false,ended=false,startAt=0,tick=null,limit=30000,elapsed=0,practiceSeen=new Set(JSON.parse(safeStorage.getItem('ts-practice-seen')||'[]'));
+let mode="daily",deck=[],round=0,completed=0,totalAccuracy=0,started=false,ended=false,startAt=0,tick=null,limit=30000,elapsed=0,practiceSeen=safeReadSet('ts-practice-seen');
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function shuffle(a,rand=Math.random){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
