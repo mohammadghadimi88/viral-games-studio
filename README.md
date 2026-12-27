@@ -59,4 +59,4 @@ The project receives lightweight source-level checks, including JavaScript synta
 
 Project website: https://mgn88.ir
 
-© Viral Games Studio. All rights reserved. All rights to this project belong to **mgn88.ir**.
+© 2026 Mohammad Ghadimi Neilagh. All rights reserved. All rights to this project belong to Mohammad Ghadimi Neilagh.
