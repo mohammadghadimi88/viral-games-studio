@@ -137,7 +137,7 @@ $('answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('submit').click(
 $('reveal').onclick=()=>finish(false,true);
 $('next').onclick=()=>{if(index>=deck.length-1){start(mode);return;}index++;show();};
 $('daily').onclick=()=>start('daily');$('practice').onclick=()=>start('practice');$('restart').onclick=()=>start(mode);
-$('share').onclick=async()=>{const t='Emoji Code · '+(mode==='daily'?'Daily':'Practice')+'\nScore: '+score+'/'+deck.length+'\nCan you beat me? '+location.href;try{if(navigator.share)await navigator.share({title:'Emoji Code',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Result copied!'}}catch(e){}};
+$('share').onclick=async()=>{const t='Emoji Code · '+(mode==='daily'?'Daily':'Practice')+'\nScore: '+score+'/'+deck.length+'\nCan you beat me? '+location.href;try{if(navigator.share)await navigator.share({title:'Emoji Code',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Result copied!'}}catch(e){if(e&&e.name!=='AbortError'){const m=document.getElementById('message');if(m)m.textContent='Sharing failed. Copy this page link: '+location.href;else{const b=document.getElementById('share');if(b)b.textContent='Copy link: '+location.href;}}}};
 start('daily');
 </script>
 
