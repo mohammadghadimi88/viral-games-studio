@@ -129,7 +129,7 @@ let mode="daily",deck=[],index=0,score=0,locked=false,practiceSeen=new Set(JSON.
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function shuffle(arr,rand=Math.random){let x=[...arr];for(let i=x.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){let d=new Date();return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
 function bestKey(){return mode==="daily"?"tf-daily-best-"+today():"tf-practice-best"}
 function updateStats(){$("dailyBest").textContent=safeStorage.getItem("tf-daily-best-"+today())??"—";$("practiceBest").textContent=safeStorage.getItem("tf-practice-best")??"—"}
 function start(which){mode=which;index=0;score=0;locked=false;if(mode==="daily"){const r=rng(hash("true-false-"+today()));deck=shuffle(bank,r).slice(0,10)}else{let remaining=bank.filter((_,i)=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();safeStorage.setItem("tf-practice-seen","[]");remaining=bank.slice()}deck=shuffle(remaining)}$("start").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");$("modeLabel").textContent=mode==="daily"?"DAILY CHALLENGE":"PRACTICE MODE";$("quitBtn").classList.toggle("hidden",mode!=="practice");show()}
