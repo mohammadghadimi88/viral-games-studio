@@ -8,13 +8,13 @@ https://mohammadghadimi88.github.io/viral-games-studio/
 
 ## One-line description
 
-13 lightweight, text-first browser games with daily challenges and practice modes. Free to try, no account or download required.
+13 lightweight, text-first browser games. Most offer daily challenges and practice; Reaction Race has a five-round race and endless practice. Free to try, no account or download required.
 
 ## Short social post
 
 I built Viral Games Studio: a collection of 13 small browser games you can play instantly—word puzzles, memory, logic, reaction speed and quick knowledge challenges.
 
-No account, no download. There are daily challenges and practice modes.
+No account, no download. Most games offer daily challenges and practice modes; Reaction Race offers a five-round race and endless practice.
 
 Try one and tell me which game is worth improving:
 https://mohammadghadimi88.github.io/viral-games-studio/
