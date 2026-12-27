@@ -23,7 +23,12 @@ const sets=[
 {q:'Smallest countries by area',unit:'km²',items:[['Vatican City',0.49],['Monaco',2.02],['Nauru',21],['Tuvalu',26],['San Marino',61]]},
 {q:'Ocean areas',unit:'million km²',items:[['Arctic Ocean',14.06],['Southern Ocean',20.3],['Indian Ocean',70.56],['Atlantic Ocean',106.46],['Pacific Ocean',165.25]]},
 {q:'Average distance from the Sun',unit:'million km',items:[['Mercury',57.9],['Venus',108.2],['Earth',149.6],['Mars',227.9],['Jupiter',778.6]]},
-{q:'World’s tallest buildings',unit:'metres',items:[['Ping An Finance Center',599.1],['Abraj Al-Bait Clock Tower',601],['Shanghai Tower',632],['Merdeka 118',678.9],['Burj Khalifa',828]]}
+{q:'World’s tallest buildings',unit:'metres',items:[['Ping An Finance Center',599.1],['Abraj Al-Bait Clock Tower',601],['Shanghai Tower',632],['Merdeka 118',678.9],['Burj Khalifa',828]]},
+{q:"Time durations",unit:"seconds",items:[["One minute",60],["One hour",3600],["One day",86400],["One week",604800],["One 365-day year",31536000]]},
+{q:"Metric data units",unit:"bytes (decimal)",items:[["Kilobyte",1000],["Megabyte",1000000],["Gigabyte",1000000000],["Terabyte",1000000000000],["Petabyte",1000000000000000]]},
+{q:"Common temperatures",unit:"°C",items:[["Absolute zero",-273.15],["Water freezes",0],["Cool room",18],["Human body (approx.)",37],["Water boils at sea level",100]]},
+{q:"Metric length units",unit:"metres",items:[["One millimetre",0.001],["One centimetre",0.01],["One metre",1],["One kilometre",1000],["One megametre",1000000]]},
+{q:"Polygon side counts",unit:"sides",items:[["Triangle",3],["Quadrilateral",4],["Pentagon",5],["Hexagon",6],["Octagon",8]]}
 ];
 const $=id=>document.getElementById(id);const dateKey=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}function shuffle(a,seed){a=a.slice();for(let i=a.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;let j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let mode='daily',deck=[],round=0,chosen=[],score=0,locked=false,best=Number(localStorage.getItem('rankit-best')||0),practiceSeen=new Set(JSON.parse(localStorage.getItem('rankit-practice-seen')||'[]'));$('best').textContent=best;
