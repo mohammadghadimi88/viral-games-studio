@@ -35,7 +35,7 @@ footer{text-align:center;color:#8290a5;font-size:.8rem;margin-top:30px}
 <p class="intro">Ten quick claims. Trust what you know, question what you don't, and see how sharp your facts are.</p>
 <section class="panel" id="start">
 <div class="modes"><button class="btn primary" id="dailyBtn">Daily challenge · 10</button><button class="btn" id="practiceBtn">Practice mode</button></div>
-<p class="small">The daily questions are the same for everyone on the same local calendar date. Practice continues with shuffled claims and avoids repeats until the set cycles.</p>
+<p class="small">The daily questions are the same for everyone worldwide and reset at 00:00 UTC. Practice continues with shuffled claims and avoids repeats until the set cycles.</p>
 <div class="stats"><div class="stat"><span class="small">Daily best</span><strong id="dailyBest">—</strong></div><div class="stat"><span class="small">Practice best</span><strong id="practiceBest">—</strong></div></div>
 </section>
 <section class="panel hidden" id="game">
@@ -70,12 +70,12 @@ const bank=[
 {q:"The Great Wall of China is clearly visible from the Moon with the naked eye.",a:false,e:"It is far too narrow to be seen with the naked eye from the Moon."},
 {q:"Octopuses have three hearts.",a:true,e:"Two hearts pump blood to the gills; the third pumps it to the rest of the body."},
 {q:"Lightning is hotter than the surface of the Sun.",a:true,e:"A lightning channel can reach roughly 30,000 kelvin, several times the Sun's visible surface temperature."},
-{q:"A collective noun for flamingos is a flamboyance.",a:true,e:"Flamboyance is an established collective noun for flamingos."},
+{q:"A flamingo's pink color comes partly from pigments in its diet.",a:true,e:"Carotenoid pigments in algae and small crustaceans contribute to the pink color of flamingos."},
 {q:"Humans have 206 bones at every age.",a:false,e:"Babies are born with more separate bones; some fuse as they grow. 206 is the usual adult count."},
 {q:"The Pacific Ocean is larger than all Earth's land area combined.",a:true,e:"The Pacific covers more area than all the continents and islands combined."},
 {q:"Sound travels faster through water than through air.",a:true,e:"Sound generally travels much faster through water because its particles are more closely coupled."},
 {q:"Bats are blind.",a:false,e:"Bats can see; many species also use echolocation."},
-{q:"A day on Venus is longer than its year.",a:true,e:"Venus rotates very slowly: one rotation takes longer than one orbit around the Sun."},
+{q:"Venus's sidereal rotation period is longer than its orbital period around the Sun.",a:true,e:"Venus takes about 243 Earth days to rotate once relative to the stars, but about 225 Earth days to orbit the Sun."},
 {q:"Sharks are mammals.",a:false,e:"Sharks are fish. They breathe through gills and have skeletons made mainly of cartilage."},
 {q:"The chemical symbol for gold is Au.",a:true,e:"Au comes from the Latin word aurum."},
 {q:"The Sahara is the largest desert on Earth.",a:false,e:"Antarctica is the largest desert; deserts are defined by low precipitation, not heat."},
@@ -86,13 +86,13 @@ const bank=[
 {q:"Penguins live naturally at the North Pole.",a:false,e:"Wild penguins are native to the Southern Hemisphere, not the Arctic."},
 {q:"Water expands when it freezes.",a:true,e:"Ice is less dense than liquid water, which is why it floats."},
 {q:"The human body contains more bacterial cells than human cells by a factor of ten.",a:false,e:"Older estimates claimed ten to one; current estimates put the numbers in roughly the same order of magnitude."},
-{q:"A snail can sleep for unusually long periods under some conditions.",a:true,e:"Some land snails can enter prolonged dormancy during unfavorable conditions."},
-{q:"Mount Everest is the closest point on Earth to the Moon.",a:false,e:"Distance to the Moon changes constantly; Everest is not meaningfully the closest point."},
+{q:"Some land snails can seal their shells and enter dormancy during dry conditions.",a:true,e:"During dry or hot periods, some land snails form a protective seal and become dormant to reduce water loss."},
+{q:"Mount Everest is the tallest mountain on Earth when measured from base to summit.",a:false,e:"Mauna Kea rises higher from its underwater base to its summit, although Everest is highest above sea level."},
 {q:"The letter Q does not appear in any U.S. state name.",a:true,e:"None of the 50 U.S. state names contains the letter Q."},
 {q:"An ostrich can fly.",a:false,e:"Ostriches are flightless birds, though they are powerful runners."},
 {q:"The Sun is a star.",a:true,e:"The Sun is the star at the center of our solar system."},
 {q:"A light-year measures time.",a:false,e:"A light-year is a unit of distance: how far light travels in one year."},
-{q:"Some turtles can absorb oxygen through tissues near their rear end.",a:true,e:"Certain freshwater turtles can perform cloacal respiration while underwater."},
+{q:"Some freshwater turtles can absorb oxygen through their cloaca while underwater.",a:true,e:"Certain freshwater turtles use cloacal respiration to take up oxygen from water while submerged."},
 {q:"All planets in our solar system have moons.",a:false,e:"Mercury and Venus have no natural moons."},
 {q:"The human heart has four chambers.",a:true,e:"There are two atria and two ventricles."},
 {q:"Glass is a very slow-moving liquid at room temperature.",a:false,e:"Glass is an amorphous solid; old window panes are uneven because of historical manufacturing methods."},
@@ -126,14 +126,15 @@ bank.push(
 {q:"The number zero is an even integer.",a:true,e:"Zero is divisible by 2 with no remainder, so it is even."}
 );
 const $=id=>document.getElementById(id);
-let mode="daily",deck=[],index=0,score=0,locked=false,practiceSeen=new Set(JSON.parse(safeStorage.getItem("tf-practice-seen")||"[]"));
+function loadPracticeSeen(){try{const value=JSON.parse(safeStorage.getItem("tf-practice-seen")||"[]");return new Set(Array.isArray(value)?value.filter(Number.isInteger):[])}catch(_){return new Set()}}
+let mode="daily",deck=[],index=0,score=0,locked=false,sessionDate=today(),practiceSeen=loadPracticeSeen();
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function shuffle(arr,rand=Math.random){let x=[...arr];for(let i=x.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function today(){let d=new Date();return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
-function bestKey(){return mode==="daily"?"tf-daily-best-"+today():"tf-practice-best"}
+function bestKey(){return mode==="daily"?"tf-daily-best-"+sessionDate:"tf-practice-best"}
 function updateStats(){$("dailyBest").textContent=safeStorage.getItem("tf-daily-best-"+today())??"—";$("practiceBest").textContent=safeStorage.getItem("tf-practice-best")??"—"}
-function start(which){mode=which;index=0;score=0;locked=false;if(mode==="daily"){const r=rng(hash("true-false-"+today()));deck=shuffle(bank,r).slice(0,10)}else{let remaining=bank.filter((_,i)=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();safeStorage.setItem("tf-practice-seen","[]");remaining=bank.slice()}deck=shuffle(remaining)}$("start").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");$("modeLabel").textContent=mode==="daily"?"DAILY CHALLENGE":"PRACTICE MODE";$("quitBtn").classList.toggle("hidden",mode!=="practice");show()}
+function start(which){mode=which;sessionDate=today();index=0;score=0;locked=false;if(mode==="daily"){const r=rng(hash("true-false-"+today()));deck=shuffle(bank,r).slice(0,10)}else{let remaining=bank.filter((_,i)=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();safeStorage.setItem("tf-practice-seen","[]");remaining=bank.slice()}deck=shuffle(remaining)}$("start").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");$("modeLabel").textContent=mode==="daily"?"DAILY CHALLENGE":"PRACTICE MODE";$("quitBtn").classList.toggle("hidden",mode!=="practice");show()}
 function show(){locked=false;const item=deck[index];if(mode==="practice"){practiceSeen.add(bank.indexOf(item));safeStorage.setItem("tf-practice-seen",JSON.stringify([...practiceSeen]))}$("statement").textContent=item.q;$("counter").textContent=(index+1)+" / "+(mode==="daily"?10:"∞");$("bar").style.width=(mode==="daily"?(index/10*100):((index%bank.length)/bank.length*100))+"%";$("feedback").textContent="Choose your answer.";$("feedback").className="feedback";$("trueBtn").disabled=false;$("falseBtn").disabled=false;$("nextBtn").classList.add("hidden")}
 function answer(value){if(locked)return;locked=true;const item=deck[index],correct=value===item.a;if(correct)score++;$("trueBtn").disabled=true;$("falseBtn").disabled=true;$("feedback").className="feedback "+(correct?"good":"bad");$("feedback").textContent=(correct?"Correct. ":"Not quite. ")+(item.a?"TRUE — ":"FALSE — ")+item.e;$("nextBtn").textContent=mode==="daily"&&index===9?"See result →":"Next claim →";$("nextBtn").classList.remove("hidden")}
 function next(){if(!locked)return;if(mode==="practice"){if(index>=deck.length-1){const last=deck[index];let remaining=bank.filter((_,i)=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();safeStorage.setItem("tf-practice-seen","[]");remaining=bank.filter(x=>x!==last)}deck.push(...shuffle(remaining));}index++;show();return}if(index<9){index++;show()}else finish()}
