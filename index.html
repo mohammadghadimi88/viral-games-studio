@@ -18,7 +18,7 @@
 main{width:min(920px,92%);margin:0 auto;padding:54px 0}.eyebrow{color:var(--accent);font-weight:850;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}
 h1{font-size:clamp(2.7rem,8vw,5.3rem);line-height:1.01;max-width:760px;margin:14px 0}p{color:var(--muted)}
 .card{display:block;margin-top:30px;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#1d2b41,#172235);color:inherit;text-decoration:none;transition:transform .18s,border-color .18s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent)}.tag{display:inline-block;color:#15220f;background:var(--accent);padding:4px 10px;border-radius:99px;font-size:.75rem;font-weight:850}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--accent)}.card:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.card:focus-visible{outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}.tag{display:inline-block;color:#15220f;background:var(--accent);padding:4px 10px;border-radius:99px;font-size:.75rem;font-weight:850}
 .card h2{font-size:1.8rem;margin:14px 0 4px}.play{display:inline-block;margin-top:16px;padding:11px 18px;background:var(--accent);color:#15220f;border-radius:12px;font-weight:850}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.tile{border:1px solid var(--line);border-radius:16px;padding:16px;background:#172438}.tile strong{display:block}.tile span{color:var(--muted);font-size:.85rem}
 footer{margin-top:46px;color:#8290a5;font-size:.85rem}@media(max-width:620px){main{padding-top:38px}.grid{grid-template-columns:1fr}}
@@ -27,8 +27,8 @@ footer{margin-top:46px;color:#8290a5;font-size:.85rem}@media(max-width:620px){ma
 <body><main>
 <div class="eyebrow">Viral Games Studio</div>
 <h1>Small games.<br>Big challenges.</h1>
-<p>Quick browser games you can play anywhere. No account. No download. Just play, beat your best and challenge a friend.</p>
-<a class="card" href="./games/typing-sprint/"><span class="tag">NEW GAME</span><h2>Typing Sprint</h2><p>Race the clock by typing short phrases accurately. Five daily rounds or endless practice.</p><span class="play">Play Typing Sprint →</span></a>
+<p>13 free, text-first browser games you can play anywhere. No account. No download. Play a daily challenge, practise at your own pace and share your result.</p>\n<a class="play" href="#games" style="text-decoration:none">Browse all 13 games ↓</a>\n<h2 id="games" style="margin:38px 0 0;font-size:1.45rem">Choose your game</h2>
+<a class="card" href="./games/typing-sprint/"><span class="tag">DAILY + PRACTICE</span><h2>Typing Sprint</h2><p>Race the clock by typing short phrases accurately. Five daily rounds or endless practice.</p><span class="play">Play Typing Sprint →</span></a>
 <a class="card" href="./games/number-memory/"><span class="tag">NEW GAME</span><h2>Number Memory</h2><p>Memorize digit sequences, then recall them. Five daily rounds or increasingly difficult endless practice.</p><span class="play">Play Number Memory →</span></a>
 <a class="card" href="./games/true-or-false/"><span class="tag">NEW GAME</span><h2>True or False Blitz</h2><p>Ten daily facts, quick True-or-False decisions, instant explanations and endless practice.</p><span class="play">Play True or False Blitz →</span></a>
 <a class="card" href="./games/missing-number/"><span class="tag">NEW GAME</span><h2>Missing Number</h2><p>Find the missing number in clever sequences. Ten daily puzzles or endless practice.</p><span class="play">Play Missing Number →</span></a>
@@ -45,5 +45,5 @@ footer{margin-top:46px;color:#8290a5;font-size:.85rem}@media(max-width:620px){ma
 <p>Compare fascinating world facts. Guess which planet, mountain or country has the higher number. Everyone gets the same daily challenge.</p>
 <span class="play">Start playing →</span></a>
 <div class="grid"><div class="tile"><strong>Daily challenges</strong><span>A fresh shared challenge every day.</span></div><div class="tile"><strong>No sign-up</strong><span>Open the page and start playing.</span></div><div class="tile"><strong>Challenge friends</strong><span>Share your score and compare.</span></div></div>
-<footer>More quick games are in the works. · <a href="./privacy/">Privacy</a></footer>
+<footer>13 small games · No account required · <a href="./privacy/">Privacy</a></footer>
 </main></body></html>
