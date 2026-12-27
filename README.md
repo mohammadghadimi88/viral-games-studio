@@ -20,7 +20,7 @@ All games run as static pages. No account or backend is required.
 12. [Number Memory](./games/number-memory/) — remember the number sequence.
 13. [Typing Sprint](./games/typing-sprint/) — type phrases quickly and accurately.
 
-## Project principles
+## About the project\n\nRead the [About page](./about/) for the project's goals, design principles and current limitations.\n\n## Project principles
 
 - Keep pages fast, lightweight and comfortable on mobile.
 - Prefer text, CSS and interaction; avoid image, video and audio assets.
