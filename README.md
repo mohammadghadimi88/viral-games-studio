@@ -10,7 +10,7 @@ All games run as static pages. No account or backend is required.
 2. [Emoji Code](./games/emoji-code/) — decode emoji clues.
 3. [Rank It!](./games/rank-it/) — put facts in the correct order.
 4. [Six Guesses](./games/six-guesses/) — guess the five-letter word.
-5. [Reaction Race](./games/reaction-race/) — test your reaction speed.
+5. [Reaction Race](./games/reaction-race/) — test your reaction speed with a five-round race or endless practice.
 6. [Word Shuffle](./games/word-shuffle/) — unscramble the word.
 7. [Odd One Out](./games/odd-one-out/) — find what does not belong.
 8. [Math Dash](./games/math-dash/) — solve quick arithmetic questions.
