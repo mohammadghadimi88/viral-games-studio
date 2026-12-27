@@ -47,7 +47,7 @@ let best=Number(safeStorage.getItem('math-dash-best')||0),practiceBest=Number(sa
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function makeQuestion(r){let op=Math.floor(r()*3),a,b,answer,symbol;if(op===0){a=5+Math.floor(r()*46);b=2+Math.floor(r()*38);answer=a+b;symbol='+'}else if(op===1){a=15+Math.floor(r()*70);b=2+Math.floor(r()*(a-1));answer=a-b;symbol='−'}else{a=2+Math.floor(r()*12);b=2+Math.floor(r()*12);answer=a*b;symbol='×'}let opts=new Set([answer]);while(opts.size<4){let offset=(1+Math.floor(r()*9))*(r()<.5?-1:1);let n=Math.max(0,answer+offset);if(n!==answer)opts.add(n)}return {text:a+' '+symbol+' '+b+' = ?',answer,options:[...opts].sort(()=>r()-.5)}}
-function dailyQuestions(){let r=rng(hash(new Date().toLocaleDateString('en-CA')));return Array.from({length:10},()=>makeQuestion(r))}
+function dailyQuestions(){let r=rng(hash(new Date().toISOString().slice(0,10)));return Array.from({length:10},()=>makeQuestion(r))}
 function newPracticeQuestion(){return makeQuestion(Math.random)}
 function start(m){mode=m;index=0;score=0;locked=false;questions=m==='daily'?dailyQuestions():[];$('dailyTab').classList.toggle('active',m==='daily');$('practiceTab').classList.toggle('active',m==='practice');$('modeLabel').textContent=m==='daily'?"TODAY'S CHALLENGE":'PRACTICE MODE';$('score').textContent='0';show()}
 let current;
