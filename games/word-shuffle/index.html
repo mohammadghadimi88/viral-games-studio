@@ -42,6 +42,8 @@ const safeStorage = (() => {
   };
 })();
 
+function safeReadSet(key){try{const value=JSON.parse(safeStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value:[])}catch(_){return new Set()}}
+
 const $=id=>document.getElementById(id);
 const words=[
 ['planet','A large object that orbits a star.'],['garden','A place where flowers and vegetables grow.'],['puzzle','A game that tests your thinking.'],['bridge','A structure built to cross a river or road.'],['rocket','A vehicle designed for space travel.'],['forest','A large area covered with trees.'],['camera','A device used to take photographs.'],['island','Land surrounded by water.'],['window','An opening in a wall, usually with glass.'],['silver','A shiny precious metal.'],
@@ -91,7 +93,7 @@ const words=[
 ["marble","A hard stone often used in sculpture."],
 ["market","A place where people buy and sell goods."]
 ];
-let mode='daily',deck=[],index=0,score=0,done=false,practiceUsed=new Set(JSON.parse(safeStorage.getItem('word-shuffle-practice-seen')||'[]')),lastResult='';
+let mode='daily',deck=[],index=0,score=0,done=false,practiceUsed=safeReadSet('word-shuffle-practice-seen'),lastResult='';
 const key='word-shuffle-best',best=Number(safeStorage.getItem(key)||0);$('best').textContent=best;
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
