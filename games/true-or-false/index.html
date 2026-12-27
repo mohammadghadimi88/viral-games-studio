@@ -86,6 +86,32 @@ const bank=[
 {q:"The Amazon River carries more water than any other river.",a:true,e:"The Amazon has the greatest average discharge of any river."},
 {q:"Tomatoes are botanically fruits.",a:true,e:"A tomato develops from a flower's ovary and contains seeds."}
 ];
+bank.push(
+{q:"The chemical symbol for silver is Ag.",a:true,e:"Ag comes from the Latin name argentum."},
+{q:"The human body has five senses and only five senses.",a:false,e:"Touch, taste, smell, hearing and sight are traditional categories; balance and proprioception are also important senses."},
+{q:"The Earth completes one rotation in about 24 hours.",a:true,e:"A solar day averages about 24 hours."},
+{q:"All birds can fly.",a:false,e:"Penguins, ostriches, emus and several other birds are flightless."},
+{q:"The Amazon rainforest is located mostly in South America.",a:true,e:"The Amazon basin spans several South American countries, with most of the rainforest in Brazil."},
+{q:"A triangle can have two right angles.",a:false,e:"The angles in a Euclidean triangle add up to 180 degrees, so two right angles leave no room for a third angle."},
+{q:"The planet Mars has two natural moons.",a:true,e:"Mars has two small moons, Phobos and Deimos."},
+{q:"The stapes is the smallest bone in the human body.",a:true,e:"The stapes is one of the tiny bones in the middle ear."},
+{q:"Lightning never strikes the same place twice.",a:false,e:"Lightning can strike the same place repeatedly, especially tall exposed structures."},
+{q:"The Mediterranean Sea is connected to the Atlantic Ocean.",a:true,e:"It connects to the Atlantic through the Strait of Gibraltar."},
+{q:"Spiders are insects.",a:false,e:"Spiders are arachnids; adult spiders have eight legs, while insects have six."},
+{q:"The freezing point of pure water is 0°C at standard atmospheric pressure.",a:true,e:"At standard atmospheric pressure, pure water freezes at 0 degrees Celsius."},
+{q:"The Moon produces its own visible light.",a:false,e:"The Moon is visible because it reflects sunlight."},
+{q:"A group of lions is commonly called a pride.",a:true,e:"Pride is the commonly used collective noun for a group of lions."},
+{q:"The human brain is part of the central nervous system.",a:true,e:"The brain and spinal cord make up the central nervous system."},
+{q:"The Atlantic Ocean is the largest ocean on Earth.",a:false,e:"The Pacific Ocean is the largest."},
+{q:"Pure gold is a chemical element.",a:true,e:"Gold is an element with the chemical symbol Au and atomic number 79."},
+{q:"Sound can travel through a perfect vacuum.",a:false,e:"Sound needs a medium such as air, water or a solid; it cannot travel through a vacuum."},
+{q:"The adult human body normally has 12 pairs of ribs.",a:true,e:"Most adults have 12 pairs, or 24 ribs."},
+{q:"The Nile flows into the Mediterranean Sea.",a:true,e:"The Nile delta opens into the Mediterranean in northern Egypt."},
+{q:"A square is also a rectangle.",a:true,e:"A square has four right angles, so it meets the definition of a rectangle."},
+{q:"All mammals give birth to live young.",a:false,e:"Monotremes, including the platypus and echidnas, lay eggs."},
+{q:"The International Space Station orbits Earth.",a:true,e:"The ISS travels in low Earth orbit."},
+{q:"The number zero is an even integer.",a:true,e:"Zero is divisible by 2 with no remainder, so it is even."}
+);
 const $=id=>document.getElementById(id);
 let mode="daily",deck=[],index=0,score=0,locked=false,practiceSeen=new Set(JSON.parse(localStorage.getItem("tf-practice-seen")||"[]"));
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
