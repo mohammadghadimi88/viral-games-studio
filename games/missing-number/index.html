@@ -17,6 +17,30 @@
 <section class="card"><div class="label" id="modeLabel">TODAY'S NUMBER CHALLENGE</div><div class="sequence" id="sequence"></div><p class="prompt">Which number belongs in the blank?</p><div class="choices" id="choices"></div><div class="message" id="message" aria-live="polite">Choose the missing number.</div><div class="explain" id="explain"></div><button class="primary hidden" id="next">Next puzzle →</button></section>
 <div class="actions"><button class="secondary" id="share">Share result ↗</button><button class="secondary" id="restart">Restart</button></div><p class="note">Daily mode gives everyone the same ten puzzles. Practice mode is endless. Some patterns are simple arithmetic; others use squares or alternating steps.</p></main>
 <script>
+const safeStorage = (() => {
+  const memory = new Map();
+  let storage = null;
+  try { storage = window.localStorage; } catch (_) {}
+  return {
+    getItem(key) {
+      try { const value = storage ? storage.getItem(key) : null; return value === null ? (memory.has(key) ? memory.get(key) : null) : value; }
+      catch (_) { return memory.has(key) ? memory.get(key) : null; }
+    },
+    setItem(key, value) {
+      const text = String(value); memory.set(key, text);
+      try { if (storage) storage.setItem(key, text); } catch (_) {}
+    },
+    removeItem(key) {
+      memory.delete(key);
+      try { if (storage) storage.removeItem(key); } catch (_) {}
+    },
+    clear() {
+      memory.clear();
+      try { if (storage) storage.clear(); } catch (_) {}
+    }
+  };
+})();
+
 const $=id=>document.getElementById(id);
 const bank=[
 { s:[2,4,6,8],a:10,o:[9,10,11,12],e:'Add 2 each time.'},
@@ -73,14 +97,14 @@ bank.push(
 {s:[3,8,15,24],a:35,o:[32,34,35,36],e:'Add 5, then 7, then 9, then 11.'},
 {s:[10,20,40,80],a:160,o:[120,140,160,180],e:'Multiply by 2 each time.'}
 );
-let mode='daily',deck=[],index=0,score=0,locked=false,lastResult='',best=Number(localStorage.getItem('missing-number-best')||0),practiceDeck=[],practiceIndex=0,lastPracticeIndex=-1,practiceSeen=new Set(JSON.parse(localStorage.getItem('missing-number-practice-seen')||'[]'));$('best').textContent=best+'/10';
+let mode='daily',deck=[],index=0,score=0,locked=false,lastResult='',best=Number(safeStorage.getItem('missing-number-best')||0),practiceDeck=[],practiceIndex=0,lastPracticeIndex=-1,practiceSeen=new Set(JSON.parse(safeStorage.getItem('missing-number-practice-seen')||'[]'));$('best').textContent=best+'/10';
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function shuffled(arr,r){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(m){mode=m;index=0;score=0;locked=false;let r=rng(hash(new Date().toLocaleDateString('en-CA')));deck=m==='daily'?shuffled(bank,r).slice(0,10):[];if(m==='practice'){let remaining=bank.map((_,i)=>i).filter(i=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();localStorage.setItem('missing-number-practice-seen','[]');remaining=bank.map((_,i)=>i)}practiceDeck=shuffled(remaining,Math.random);practiceIndex=0;if(practiceDeck[0]===lastPracticeIndex&&practiceDeck.length>1)[practiceDeck[0],practiceDeck[1]]=[practiceDeck[1],practiceDeck[0]]}$('dailyTab').classList.toggle('active',m==='daily');$('practiceTab').classList.toggle('active',m==='practice');$('modeLabel').textContent=m==='daily'?"TODAY'S NUMBER CHALLENGE":'PRACTICE MODE';$('score').textContent='0';show()}
+function start(m){mode=m;index=0;score=0;locked=false;let r=rng(hash(new Date().toLocaleDateString('en-CA')));deck=m==='daily'?shuffled(bank,r).slice(0,10):[];if(m==='practice'){let remaining=bank.map((_,i)=>i).filter(i=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();safeStorage.setItem('missing-number-practice-seen','[]');remaining=bank.map((_,i)=>i)}practiceDeck=shuffled(remaining,Math.random);practiceIndex=0;if(practiceDeck[0]===lastPracticeIndex&&practiceDeck.length>1)[practiceDeck[0],practiceDeck[1]]=[practiceDeck[1],practiceDeck[0]]}$('dailyTab').classList.toggle('active',m==='daily');$('practiceTab').classList.toggle('active',m==='practice');$('modeLabel').textContent=m==='daily'?"TODAY'S NUMBER CHALLENGE":'PRACTICE MODE';$('score').textContent='0';show()}
 let current;
-function show(){if(mode==='daily')current=deck[index];else{if(practiceIndex>=practiceDeck.length){let remaining=bank.map((_,i)=>i).filter(i=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();localStorage.setItem('missing-number-practice-seen','[]');remaining=bank.map((_,i)=>i)}practiceDeck=shuffled(remaining,Math.random);practiceIndex=0;if(practiceDeck[0]===lastPracticeIndex&&practiceDeck.length>1)[practiceDeck[0],practiceDeck[1]]=[practiceDeck[1],practiceDeck[0]]}lastPracticeIndex=practiceDeck[practiceIndex++];practiceSeen.add(lastPracticeIndex);localStorage.setItem('missing-number-practice-seen',JSON.stringify([...practiceSeen]));current=bank[lastPracticeIndex]}locked=false;$('round').textContent=mode==='daily'?(index+1)+'/10':(index+1);$('score').textContent=score;$('sequence').innerHTML='';current.s.forEach(n=>{let el=document.createElement('span');el.className='number';el.textContent=n;$('sequence').appendChild(el)});let q=document.createElement('span');q.className='number missing';q.textContent='?';$('sequence').appendChild(q);$('choices').innerHTML='';shuffled(current.o,Math.random).forEach(n=>{let b=document.createElement('button');b.className='choice';b.textContent=n;b.onclick=()=>answer(n,b);$('choices').appendChild(b)});$('message').textContent='Choose the missing number.';$('explain').textContent='';$('next').classList.add('hidden');$('next').textContent='Next puzzle →'}
-function answer(n,btn){if(locked)return;locked=true;let ok=n===current.a;if(ok)score++;[...$('choices').children].forEach(b=>{b.disabled=true;if(Number(b.textContent)===current.a)b.classList.add('correct');else if(b===btn)b.classList.add('wrong')});$('score').textContent=score;$('message').textContent=ok?'Correct pattern!':'Not quite — the answer is '+current.a+'.';$('explain').textContent=current.e;if(mode==='daily'&&index===9){if(score>best){best=score;localStorage.setItem('missing-number-best',best);$('best').textContent=best+'/10'}lastResult='Missing Number daily challenge: '+score+'/10';$('message').textContent='Daily challenge complete! You scored '+score+'/10.';$('next').textContent='Play daily again'}$('next').classList.remove('hidden')}
+function show(){if(mode==='daily')current=deck[index];else{if(practiceIndex>=practiceDeck.length){let remaining=bank.map((_,i)=>i).filter(i=>!practiceSeen.has(i));if(!remaining.length){practiceSeen.clear();safeStorage.setItem('missing-number-practice-seen','[]');remaining=bank.map((_,i)=>i)}practiceDeck=shuffled(remaining,Math.random);practiceIndex=0;if(practiceDeck[0]===lastPracticeIndex&&practiceDeck.length>1)[practiceDeck[0],practiceDeck[1]]=[practiceDeck[1],practiceDeck[0]]}lastPracticeIndex=practiceDeck[practiceIndex++];practiceSeen.add(lastPracticeIndex);safeStorage.setItem('missing-number-practice-seen',JSON.stringify([...practiceSeen]));current=bank[lastPracticeIndex]}locked=false;$('round').textContent=mode==='daily'?(index+1)+'/10':(index+1);$('score').textContent=score;$('sequence').innerHTML='';current.s.forEach(n=>{let el=document.createElement('span');el.className='number';el.textContent=n;$('sequence').appendChild(el)});let q=document.createElement('span');q.className='number missing';q.textContent='?';$('sequence').appendChild(q);$('choices').innerHTML='';shuffled(current.o,Math.random).forEach(n=>{let b=document.createElement('button');b.className='choice';b.textContent=n;b.onclick=()=>answer(n,b);$('choices').appendChild(b)});$('message').textContent='Choose the missing number.';$('explain').textContent='';$('next').classList.add('hidden');$('next').textContent='Next puzzle →'}
+function answer(n,btn){if(locked)return;locked=true;let ok=n===current.a;if(ok)score++;[...$('choices').children].forEach(b=>{b.disabled=true;if(Number(b.textContent)===current.a)b.classList.add('correct');else if(b===btn)b.classList.add('wrong')});$('score').textContent=score;$('message').textContent=ok?'Correct pattern!':'Not quite — the answer is '+current.a+'.';$('explain').textContent=current.e;if(mode==='daily'&&index===9){if(score>best){best=score;safeStorage.setItem('missing-number-best',best);$('best').textContent=best+'/10'}lastResult='Missing Number daily challenge: '+score+'/10';$('message').textContent='Daily challenge complete! You scored '+score+'/10.';$('next').textContent='Play daily again'}$('next').classList.remove('hidden')}
 function next(){if(!locked)return;if(mode==='daily'&&index===9){start('daily');return}index++;show()}
 $('dailyTab').onclick=()=>start('daily');$('practiceTab').onclick=()=>start('practice');$('next').onclick=next;$('restart').onclick=()=>start(mode);$('share').onclick=async()=>{let t=(lastResult||'I am playing Missing Number!')+'\nPlay: '+location.href;try{if(navigator.share)await navigator.share({title:'Missing Number',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Result copied!'}}catch(e){}};start('daily');
 </script>
