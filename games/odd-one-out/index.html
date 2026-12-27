@@ -42,6 +42,8 @@ const safeStorage = (() => {
   };
 })();
 
+function safeReadSet(key){try{const value=JSON.parse(safeStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value:[])}catch(_){return new Set()}}
+
 const $=id=>document.getElementById(id);
 const puzzles=[
 {hint:'Which one is not a planet?',items:['Mars','Venus','Sirius','Jupiter'],odd:'Sirius',why:'Sirius is a star. The others are planets.'},
@@ -94,7 +96,7 @@ const puzzles=[
 {hint:"Which one is not a citrus fruit?",items:["Lemon","Lime","Grapefruit","Pear"],odd:"Pear",why:"A pear is not a citrus fruit."},
 {hint:"Which one is not a natural landform?",items:["Crater","Valley","Mountain","Keyboard"],odd:"Keyboard",why:"A keyboard is a device for typing, not a landform."}
 ];
-let mode='daily',deck=[],index=0,score=0,locked=false,best=Number(safeStorage.getItem('odd-one-out-best')||0),last='',practiceDeck=[],practiceIndex=0,lastPracticeIndex=-1,practiceSeen=new Set(JSON.parse(safeStorage.getItem('odd-one-out-practice-seen')||'[]'));
+let mode='daily',deck=[],index=0,score=0,locked=false,best=Number(safeStorage.getItem('odd-one-out-best')||0),last='',practiceDeck=[],practiceIndex=0,lastPracticeIndex=-1,practiceSeen=safeReadSet('odd-one-out-practice-seen');
 $('best').textContent=best+'/5';
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
