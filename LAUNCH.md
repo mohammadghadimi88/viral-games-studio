@@ -64,5 +64,6 @@ Please report bugs with the device/browser and the steps that caused them. Do no
 
 - No accounts, online leaderboard, or cross-device score sync.
 - Personal bests are stored in the user's browser.
+- Daily challenges use UTC and reset at 00:00 UTC worldwide.
 - No analytics are currently installed, so visits and retention are not yet measured.
 - Source-level checks are not a substitute for real-device browser testing.
